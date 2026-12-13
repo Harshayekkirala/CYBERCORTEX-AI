@@ -1,0 +1,100 @@
+@startuml
+!include style.iuml
+title CyberCortex AI – Component Diagram
+skinparam nodesep 35
+skinparam ranksep 55
+
+package "Data Source Connectors" {
+  [Network Connector\n(Firewall/IDS/VPN)] as NC
+  [Endpoint Connector\n(EDR, OS logs)] as EC
+  [Identity Connector\n(AD / Azure AD / IAM)] as IC
+  [App / DB / Cloud\nConnector] as AC
+  [Threat Intel Connector\n(STIX/TAXII)] as TC
+}
+
+package "Ingestion & Processing" {
+  [Log Collector] as LC
+  [Parser] as PA
+  [Normalizer] as NO
+  [Validator & Enricher] as VE
+  [Aggregator] as AG
+}
+
+package "Storage" {
+  database "Raw Log Store\n(Data Lake)" as RAW
+  database "Event Database" as EDB
+  database "Knowledge Graph DB" as KGDB
+}
+
+package "Correlation & Detection" {
+  [Rule Engine] as RE
+  [ML Detection Model] as ML
+  [Incident Builder] as IB
+  [Attack Path Analyzer] as APA
+}
+
+package "Multi-Agent AI Layer" {
+  [Planner Agent] as PL
+  [Identity Agent] as IA
+  [Network Agent] as NA
+  [Endpoint Agent] as EA
+  [Threat Intel Agent] as TIA
+  [Triage Agent] as TA
+  [Investigation Agent] as INV
+  [Shared Incident Context] as CTX
+}
+
+package "Presentation & Output" {
+  [REST API Gateway] as API
+  [XAI Explanation Engine] as XAI
+  [Incident Dashboard] as DASH
+  [Report Generator] as REP
+  [Notification Service] as NOTIF
+}
+
+[Feedback & Learning Module] as FB
+
+interface "ILogIngest" as ILog
+
+NC --> ILog
+EC --> ILog
+IC --> ILog
+AC --> ILog
+ILog - LC
+TC --> VE : threat intel
+LC --> PA
+PA --> NO
+NO --> VE
+VE --> AG
+LC --> RAW : raw logs
+AG --> EDB : normalized events
+RE ..> EDB : query events
+ML ..> EDB : query events
+RE --> IB
+ML --> IB
+IB --> KGDB : entities & relations
+IB --> PL : new incident
+APA ..> KGDB : graph query
+PL --> IA
+PL --> NA
+PL --> EA
+PL --> TIA
+PL --> TA
+PL --> INV
+IA ..> CTX
+NA ..> CTX
+EA ..> CTX
+TIA ..> CTX
+TA ..> CTX
+INV ..> CTX
+INV --> APA : attack path
+INV --> XAI : findings
+XAI --> API
+API --> DASH
+API --> REP
+API --> NOTIF
+DASH --> FB : analyst feedback
+FB ..> KGDB : update
+FB ..> ML : retrain
+FB ..> RE : tune rules
+@enduml

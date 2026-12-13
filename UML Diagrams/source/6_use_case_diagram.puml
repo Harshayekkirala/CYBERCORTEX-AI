@@ -1,0 +1,42 @@
+@startuml
+!include style.iuml
+title CyberCortex AI – Use Case Diagram
+left to right direction
+skinparam defaultFontSize 15
+skinparam usecaseFontSize 15
+skinparam actorFontSize 15
+skinparam nodesep 25
+skinparam ranksep 90
+
+actor "SOC Analyst" as AN
+actor "Administrator" as AD
+
+rectangle "CyberCortex AI" {
+  usecase "Collect & Analyse Logs" as UC8
+  usecase "Login" as UC0
+  usecase "View Incident Dashboard" as UC1
+  usecase "Receive Alerts" as UC2
+  usecase "Investigate Incident\n(AI Agents)" as UC3
+  usecase "View Attack Path &\nExplanation" as UC4
+  usecase "Export Report" as UC5
+  usecase "Give Feedback" as UC6
+  usecase "Manage Users &\nData Sources" as UC7
+}
+
+
+actor "Log Sources\n<<system>>" as LS
+actor "Threat Intel Feeds\n<<system>>" as TI
+
+AN --> UC0
+AN --> UC1
+AN --> UC2
+AN --> UC3
+AN --> UC5
+AN --> UC6
+AD --> UC0
+AD --> UC7
+UC3 ..> UC4 : <<include>>
+UC2 -[hidden]-> UC8
+UC8 <-- LS
+UC8 <-- TI
+@enduml

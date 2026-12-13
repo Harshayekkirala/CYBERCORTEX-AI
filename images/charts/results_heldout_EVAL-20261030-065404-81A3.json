@@ -1,0 +1,2656 @@
+{
+  "run_id": "EVAL-20261030-065404-81A3",
+  "kind": "synthetic",
+  "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "split": "held-out",
+  "dev_seeds": [
+    101,
+    102,
+    103
+  ],
+  "heldout_seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "modes": {
+    "rules": "A \u2014 individual alert rules",
+    "correlation": "B \u2014 correlation rules only",
+    "full": "C \u2014 full CyberCortex",
+    "no_graph": "C without graph reasoning (ablation)",
+    "no_fusion": "C without agent fusion (ablation)"
+  },
+  "config": {
+    "generator": "cc-synth-1.0",
+    "detection_rules": "cc-rules-1.0",
+    "correlation_rules": "cc-correlation-1.0",
+    "attack_mapping": "cc-attack-map-1.0",
+    "hypothesis_model": "cc-hypothesis-1.0",
+    "intel_feed": "demo-1.0",
+    "thresholds_tuned_on": "development seeds 101, 102, 103 only (held-out seeds 201-205 are never used for tuning)"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "cpu": "Apple M5",
+    "cpu_count": 10,
+    "memory_bytes": 17179869184,
+    "packages": {
+      "fastapi": "0.162.0",
+      "pydantic": "2.14.1",
+      "sqlalchemy": "2.1.6",
+      "pandas": "3.1.0",
+      "numpy": "2.5.4",
+      "scikit-learn": "1.9.1"
+    },
+    "timestamp_utc": "2026-10-30T06:54:08.395508+00:00"
+  },
+  "duration_s": 3.99,
+  "aggregate": {
+    "rules": {
+      "label": "A \u2014 individual alert rules",
+      "incident_micro": {
+        "tp": 36,
+        "fp": 210,
+        "fn": 0,
+        "precision": 0.1463,
+        "recall": 1.0,
+        "f1": 0.2553
+      },
+      "incident_f1": {
+        "mean": 0.2552,
+        "std": 0.0092
+      },
+      "precision": {
+        "mean": 0.1463,
+        "std": 0.006
+      },
+      "recall": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "alerts": 246,
+      "predicted_incidents": 246,
+      "alert_reduction": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "event_fpr": {
+        "mean": 0.0087,
+        "std": 0.0003
+      },
+      "stage_coverage": {
+        "mean": 0.4621,
+        "std": 0.0066
+      },
+      "path_edges_micro": {
+        "tp": 39,
+        "fp": 0,
+        "fn": 89,
+        "precision": 1.0,
+        "recall": 0.3047,
+        "f1": 0.4671
+      },
+      "median_detection_delay_s": {
+        "mean": 1274.26,
+        "std": 288.512
+      },
+      "events_per_second": {
+        "mean": 323308,
+        "std": 32512.7083
+      },
+      "explanation_reference_validity": null
+    },
+    "correlation": {
+      "label": "B \u2014 correlation rules only",
+      "incident_micro": {
+        "tp": 35,
+        "fp": 77,
+        "fn": 1,
+        "precision": 0.3125,
+        "recall": 0.9722,
+        "f1": 0.473
+      },
+      "incident_f1": {
+        "mean": 0.474,
+        "std": 0.023
+      },
+      "precision": {
+        "mean": 0.3137,
+        "std": 0.02
+      },
+      "recall": {
+        "mean": 0.975,
+        "std": 0.05
+      },
+      "alerts": 246,
+      "predicted_incidents": 112,
+      "alert_reduction": {
+        "mean": 0.5449,
+        "std": 0.0222
+      },
+      "event_fpr": {
+        "mean": 0.0087,
+        "std": 0.0003
+      },
+      "stage_coverage": {
+        "mean": 0.8815,
+        "std": 0.038
+      },
+      "path_edges_micro": {
+        "tp": 96,
+        "fp": 22,
+        "fn": 32,
+        "precision": 0.8136,
+        "recall": 0.75,
+        "f1": 0.7805
+      },
+      "median_detection_delay_s": {
+        "mean": 105.1,
+        "std": 74.199
+      },
+      "events_per_second": {
+        "mean": 195535.4,
+        "std": 16128.7326
+      },
+      "explanation_reference_validity": null
+    },
+    "full": {
+      "label": "C \u2014 full CyberCortex",
+      "incident_micro": {
+        "tp": 34,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.9444,
+        "f1": 0.9714
+      },
+      "incident_f1": {
+        "mean": 0.9713,
+        "std": 0.0353
+      },
+      "precision": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "recall": {
+        "mean": 0.9464,
+        "std": 0.0659
+      },
+      "alerts": 246,
+      "predicted_incidents": 34,
+      "alert_reduction": {
+        "mean": 0.8618,
+        "std": 0.0056
+      },
+      "event_fpr": {
+        "mean": 0.0016,
+        "std": 0.0029
+      },
+      "stage_coverage": {
+        "mean": 0.9338,
+        "std": 0.0655
+      },
+      "path_edges_micro": {
+        "tp": 107,
+        "fp": 23,
+        "fn": 21,
+        "precision": 0.8231,
+        "recall": 0.8359,
+        "f1": 0.8295
+      },
+      "median_detection_delay_s": {
+        "mean": 6.0,
+        "std": 12.0
+      },
+      "events_per_second": {
+        "mean": 162934.6,
+        "std": 5096.828
+      },
+      "explanation_reference_validity": 1.0
+    },
+    "no_graph": {
+      "label": "C without graph reasoning (ablation)",
+      "incident_micro": {
+        "tp": 35,
+        "fp": 9,
+        "fn": 1,
+        "precision": 0.7955,
+        "recall": 0.9722,
+        "f1": 0.875
+      },
+      "incident_f1": {
+        "mean": 0.8764,
+        "std": 0.0348
+      },
+      "precision": {
+        "mean": 0.7972,
+        "std": 0.0389
+      },
+      "recall": {
+        "mean": 0.975,
+        "std": 0.05
+      },
+      "alerts": 246,
+      "predicted_incidents": 44,
+      "alert_reduction": {
+        "mean": 0.8212,
+        "std": 0.0051
+      },
+      "event_fpr": {
+        "mean": 0.0016,
+        "std": 0.0029
+      },
+      "stage_coverage": {
+        "mean": 0.9244,
+        "std": 0.0474
+      },
+      "path_edges_micro": {
+        "tp": 99,
+        "fp": 22,
+        "fn": 29,
+        "precision": 0.8182,
+        "recall": 0.7734,
+        "f1": 0.7952
+      },
+      "median_detection_delay_s": {
+        "mean": 105.1,
+        "std": 74.199
+      },
+      "events_per_second": {
+        "mean": 179765,
+        "std": 12468.8601
+      },
+      "explanation_reference_validity": 1.0
+    },
+    "no_fusion": {
+      "label": "C without agent fusion (ablation)",
+      "incident_micro": {
+        "tp": 34,
+        "fp": 60,
+        "fn": 2,
+        "precision": 0.3617,
+        "recall": 0.9444,
+        "f1": 0.5231
+      },
+      "incident_f1": {
+        "mean": 0.5231,
+        "std": 0.0198
+      },
+      "precision": {
+        "mean": 0.362,
+        "std": 0.0151
+      },
+      "recall": {
+        "mean": 0.9464,
+        "std": 0.0659
+      },
+      "alerts": 246,
+      "predicted_incidents": 94,
+      "alert_reduction": {
+        "mean": 0.6181,
+        "std": 0.0186
+      },
+      "event_fpr": {
+        "mean": 0.0087,
+        "std": 0.0003
+      },
+      "stage_coverage": {
+        "mean": 0.8909,
+        "std": 0.071
+      },
+      "path_edges_micro": {
+        "tp": 104,
+        "fp": 26,
+        "fn": 24,
+        "precision": 0.8,
+        "recall": 0.8125,
+        "f1": 0.8062
+      },
+      "median_detection_delay_s": {
+        "mean": 6.0,
+        "std": 12.0
+      },
+      "events_per_second": {
+        "mean": 170350.2,
+        "std": 27247.1859
+      },
+      "explanation_reference_validity": null
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 201,
+      "split": "heldout",
+      "events": 18570,
+      "ingest": {
+        "ok": 18570,
+        "reject": 4,
+        "duplicate": 27
+      },
+      "ingest_seconds": 0.217,
+      "gt_incidents": 7,
+      "dataset_files_sha256": {
+        "application.jsonl": "291308bf00cb058dfa00913b6a1334a05649d9f470cde924f62877ac2d39a6c8",
+        "auth.csv": "665caef1b09e7351ffc72c6d1fbf8deb2ea1e28082f88ca7d54bbf65329df557",
+        "data_dictionary.md": "91dcdaaf70b0c3689e9a906b1bef51419c71095861c474e53c369b81862ef121",
+        "database.csv": "857bad9dd42c928676370ea71b166ee947a3e31685554c84880f8577215feb5f",
+        "endpoint.jsonl": "6dad12d9f13bf85c8d92b1b3db28b58d44a43b25c621b102c8ce416abc8fe44c",
+        "ground_truth_events.csv": "2f780bcf69a059365f9509bfa2d8eda81bcd6a0551825b8d50de280def1fce81",
+        "ground_truth_incidents.json": "963fe14f2303bc64fde59f34a499698695fc91cd46a75f2c7daad50cf7fe878b",
+        "inventory.json": "955228e1a0ae9cc0c4c8bf3e3b8ba9be31995525f39c3e23363d3626315a09ec",
+        "network.csv": "6632d74d0e37241a5479a47e690f663793229f4ccda880577873ed194b695fbf",
+        "scenarios.json": "b93a8c3a61e1a44367b39cff515301f9d94a6c2ea8f2bbaa78db5aae0b9c1020"
+      },
+      "modes": {
+        "rules": {
+          "alerts": 49,
+          "alert_precision": 0.6122,
+          "incidents_total": 49,
+          "predicted_incidents": 49,
+          "suppressed": 0,
+          "incident": {
+            "tp": 7,
+            "fp": 42,
+            "fn": 0,
+            "precision": 0.1429,
+            "recall": 1.0,
+            "f1": 0.25
+          },
+          "event_fpr": 0.008465,
+          "alert_reduction": 0.0,
+          "stage_coverage": 0.4654,
+          "path_edges": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 17,
+            "precision": 1.0,
+            "recall": 0.32,
+            "f1": 0.4848
+          },
+          "detection_delay": {
+            "median_s": 745.0,
+            "max_s": 90229.3,
+            "n": 7
+          },
+          "explanation_reference_validity": null,
+          "timings_s": {
+            "index_s": 0.0164,
+            "rules_s": 0.0472,
+            "total_s": 0.0676
+          },
+          "events_per_second": 274558,
+          "per_gt": [
+            {
+              "scenario_id": "S201-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.091
+            },
+            {
+              "scenario_id": "S201-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 0.667
+            },
+            {
+              "scenario_id": "S201-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 0.667
+            },
+            {
+              "scenario_id": "S201-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 0.667
+            },
+            {
+              "scenario_id": "S201-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 0.5
+            },
+            {
+              "scenario_id": "S201-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 0.333
+            },
+            {
+              "scenario_id": "S201-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 0.333
+            }
+          ]
+        },
+        "correlation": {
+          "alerts": 49,
+          "alert_precision": 0.6122,
+          "incidents_total": 23,
+          "predicted_incidents": 23,
+          "suppressed": 0,
+          "incident": {
+            "tp": 7,
+            "fp": 16,
+            "fn": 0,
+            "precision": 0.3043,
+            "recall": 1.0,
+            "f1": 0.4667
+          },
+          "event_fpr": 0.008465,
+          "alert_reduction": 0.5306,
+          "stage_coverage": 0.9481,
+          "path_edges": {
+            "tp": 20,
+            "fp": 4,
+            "fn": 5,
+            "precision": 0.8333,
+            "recall": 0.8,
+            "f1": 0.8163
+          },
+          "detection_delay": {
+            "median_s": 30.0,
+            "max_s": 53320.0,
+            "n": 7
+          },
+          "explanation_reference_validity": null,
+          "timings_s": {
+            "index_s": 0.0148,
+            "rules_s": 0.0314,
+            "correlation_s": 0.0391,
+            "total_s": 0.0885
+          },
+          "events_per_second": 209718,
+          "per_gt": [
+            {
+              "scenario_id": "S201-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.636
+            },
+            {
+              "scenario_id": "S201-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S201-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S201-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S201-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S201-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S201-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 1.0
+            }
+          ]
+        },
+        "full": {
+          "alerts": 49,
+          "alert_precision": 0.6122,
+          "incidents_total": 21,
+          "predicted_incidents": 7,
+          "suppressed": 14,
+          "incident": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "event_fpr": 0.000501,
+          "alert_reduction": 0.8571,
+          "stage_coverage": 0.987,
+          "path_edges": {
+            "tp": 22,
+            "fp": 5,
+            "fn": 3,
+            "precision": 0.8148,
+            "recall": 0.88,
+            "f1": 0.8462
+          },
+          "detection_delay": {
+            "median_s": 0.0,
+            "max_s": 169.5,
+            "n": 7
+          },
+          "explanation_reference_validity": {
+            "incidents": 7,
+            "cited": 94,
+            "valid": 94,
+            "validity": 1.0
+          },
+          "timings_s": {
+            "index_s": 0.0146,
+            "rules_s": 0.0439,
+            "correlation_s": 0.0387,
+            "agents_s": 0.0104,
+            "graph_s": 0.004,
+            "agents_rerun_s": 0.0035,
+            "total_s": 0.115
+          },
+          "events_per_second": 161444,
+          "per_gt": [
+            {
+              "scenario_id": "S201-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.909
+            },
+            {
+              "scenario_id": "S201-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S201-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S201-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S201-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S201-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S201-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 1.0
+            }
+          ]
+        },
+        "no_graph": {
+          "alerts": 49,
+          "alert_precision": 0.6122,
+          "incidents_total": 23,
+          "predicted_incidents": 9,
+          "suppressed": 14,
+          "incident": {
+            "tp": 7,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.7778,
+            "recall": 1.0,
+            "f1": 0.875
+          },
+          "event_fpr": 0.000501,
+          "alert_reduction": 0.8163,
+          "stage_coverage": 0.9481,
+          "path_edges": {
+            "tp": 20,
+            "fp": 4,
+            "fn": 5,
+            "precision": 0.8333,
+            "recall": 0.8,
+            "f1": 0.8163
+          },
+          "detection_delay": {
+            "median_s": 30.0,
+            "max_s": 53320.0,
+            "n": 7
+          },
+          "explanation_reference_validity": {
+            "incidents": 9,
+            "cited": 89,
+            "valid": 89,
+            "validity": 1.0
+          },
+          "timings_s": {
+            "index_s": 0.015,
+            "rules_s": 0.0323,
+            "correlation_s": 0.0389,
+            "agents_s": 0.0104,
+            "total_s": 0.0966
+          },
+          "events_per_second": 192258,
+          "per_gt": [
+            {
+              "scenario_id": "S201-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.636
+            },
+            {
+              "scenario_id": "S201-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S201-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S201-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S201-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S201-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S201-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 1.0
+            }
+          ]
+        },
+        "no_fusion": {
+          "alerts": 49,
+          "alert_precision": 0.6122,
+          "incidents_total": 18,
+          "predicted_incidents": 18,
+          "suppressed": 0,
+          "incident": {
+            "tp": 7,
+            "fp": 11,
+            "fn": 0,
+            "precision": 0.3889,
+            "recall": 1.0,
+            "f1": 0.56
+          },
+          "event_fpr": 0.008465,
+          "alert_reduction": 0.6327,
+          "stage_coverage": 0.987,
+          "path_edges": {
+            "tp": 22,
+            "fp": 6,
+            "fn": 3,
+            "precision": 0.7857,
+            "recall": 0.88,
+            "f1": 0.8302
+          },
+          "detection_delay": {
+            "median_s": 0.0,
+            "max_s": 169.5,
+            "n": 7
+          },
+          "explanation_reference_validity": null,
+          "timings_s": {
+            "index_s": 0.0151,
+            "rules_s": 0.0453,
+            "correlation_s": 0.0389,
+            "graph_s": 0.0048,
+            "total_s": 0.1072
+          },
+          "events_per_second": 173272,
+          "per_gt": [
+            {
+              "scenario_id": "S201-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.909
+            },
+            {
+              "scenario_id": "S201-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S201-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S201-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S201-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S201-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S201-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 1.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 202,
+      "split": "heldout",
+      "events": 18001,
+      "ingest": {
+        "ok": 18001,
+        "reject": 4,
+        "duplicate": 29
+      },
+      "ingest_seconds": 0.213,
+      "gt_incidents": 7,
+      "dataset_files_sha256": {
+        "application.jsonl": "85f6eece40bb0de962cad9c465aa4a0f5b7f6805342f456623026759c8627226",
+        "auth.csv": "e423cf34fe27aed3765da709ee9a4c97cbace1bea94d7e5cea414f0c428eedf8",
+        "data_dictionary.md": "91dcdaaf70b0c3689e9a906b1bef51419c71095861c474e53c369b81862ef121",
+        "database.csv": "ed7c9039219258e57ac7ea23e057af3d974f432530e79a32130c0324ee0ab17e",
+        "endpoint.jsonl": "1874e2f5472bb5ed6538a451b3af6d0c99c05c21263101c35da5169047654ce9",
+        "ground_truth_events.csv": "e913b6f60aaa6f2e799ae6b5daa07c1f30801a89ea7412d3c0da47e866a91cbf",
+        "ground_truth_incidents.json": "54a0731765c55c1ae4c4c73ecb721817c5ef77f54d222a810aed660ef7f027e7",
+        "inventory.json": "80debb039efe1c61349997a1a26c2acca55c1e91b67d1d28ad43ee68e0989204",
+        "network.csv": "6e8e8094e632514387f8030007acec0279e7dc380ae23a3ff0a9557c8778f92f",
+        "scenarios.json": "3ab51f7897451c8110a04524b38e1c86c1e069afaf2c27571494c50cb9dd41f1"
+      },
+      "modes": {
+        "rules": {
+          "alerts": 49,
+          "alert_precision": 0.5918,
+          "incidents_total": 49,
+          "predicted_incidents": 49,
+          "suppressed": 0,
+          "incident": {
+            "tp": 7,
+            "fp": 42,
+            "fn": 0,
+            "precision": 0.1429,
+            "recall": 1.0,
+            "f1": 0.25
+          },
+          "event_fpr": 0.008776,
+          "alert_reduction": 0.0,
+          "stage_coverage": 0.4654,
+          "path_edges": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 18,
+            "precision": 1.0,
+            "recall": 0.28,
+            "f1": 0.4375
+          },
+          "detection_delay": {
+            "median_s": 1616.3,
+            "max_s": 92895.9,
+            "n": 7
+          },
+          "explanation_reference_validity": null,
+          "timings_s": {
+            "index_s": 0.016,
+            "rules_s": 0.0313,
+            "total_s": 0.0506
+          },
+          "events_per_second": 356034,
+          "per_gt": [
+            {
+              "scenario_id": "S202-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.091
+            },
+            {
+              "scenario_id": "S202-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 0.667
+            },
+            {
+              "scenario_id": "S202-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 0.667
+            },
+            {
+              "scenario_id": "S202-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 0.667
+            },
+            {
+              "scenario_id": "S202-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 0.5
+            },
+            {
+              "scenario_id": "S202-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 0.333
+            },
+            {
+              "scenario_id": "S202-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 0.333
+            }
+          ]
+        },
+        "correlation": {
+          "alerts": 49,
+          "alert_precision": 0.5918,
+          "incidents_total": 23,
+          "predicted_incidents": 23,
+          "suppressed": 0,
+          "incident": {
+            "tp": 7,
+            "fp": 16,
+            "fn": 0,
+            "precision": 0.3043,
+            "recall": 1.0,
+            "f1": 0.4667
+          },
+          "event_fpr": 0.008776,
+          "alert_reduction": 0.5306,
+          "stage_coverage": 0.8766,
+          "path_edges": {
+            "tp": 18,
+            "fp": 1,
+            "fn": 7,
+            "precision": 0.9474,
+            "recall": 0.72,
+            "f1": 0.8182
+          },
+          "detection_delay": {
+            "median_s": 167.3,
+            "max_s": 55331.0,
+            "n": 7
+          },
+          "explanation_reference_validity": null,
+          "timings_s": {
+            "index_s": 0.0142,
+            "rules_s": 0.0307,
+            "correlation_s": 0.0378,
+            "total_s": 0.0857
+          },
+          "events_per_second": 210034,
+          "per_gt": [
+            {
+              "scenario_id": "S202-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.636
+            },
+            {
+              "scenario_id": "S202-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S202-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S202-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S202-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 0.5
+            },
+            {
+              "scenario_id": "S202-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S202-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 1.0
+            }
+          ]
+        },
+        "full": {
+          "alerts": 49,
+          "alert_precision": 0.5918,
+          "incidents_total": 21,
+          "predicted_incidents": 7,
+          "suppressed": 14,
+          "incident": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "event_fpr": 5.7e-05,
+          "alert_reduction": 0.8571,
+          "stage_coverage": 0.987,
+          "path_edges": {
+            "tp": 21,
+            "fp": 1,
+            "fn": 4,
+            "precision": 0.9545,
+            "recall": 0.84,
+            "f1": 0.8936
+          },
+          "detection_delay": {
+            "median_s": 0.0,
+            "max_s": 933.0,
+            "n": 7
+          },
+          "explanation_reference_validity": {
+            "incidents": 7,
+            "cited": 82,
+            "valid": 82,
+            "validity": 1.0
+          },
+          "timings_s": {
+            "index_s": 0.0139,
+            "rules_s": 0.0307,
+            "correlation_s": 0.0381,
+            "agents_s": 0.0247,
+            "graph_s": 0.004,
+            "agents_rerun_s": 0.0028,
+            "total_s": 0.1143
+          },
+          "events_per_second": 157553,
+          "per_gt": [
+            {
+              "scenario_id": "S202-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.909
+            },
+            {
+              "scenario_id": "S202-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S202-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S202-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S202-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S202-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S202-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 1.0
+            }
+          ]
+        },
+        "no_graph": {
+          "alerts": 49,
+          "alert_precision": 0.5918,
+          "incidents_total": 23,
+          "predicted_incidents": 9,
+          "suppressed": 14,
+          "incident": {
+            "tp": 7,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.7778,
+            "recall": 1.0,
+            "f1": 0.875
+          },
+          "event_fpr": 5.7e-05,
+          "alert_reduction": 0.8163,
+          "stage_coverage": 0.9481,
+          "path_edges": {
+            "tp": 19,
+            "fp": 1,
+            "fn": 6,
+            "precision": 0.95,
+            "recall": 0.76,
+            "f1": 0.8444
+          },
+          "detection_delay": {
+            "median_s": 167.3,
+            "max_s": 55331.0,
+            "n": 7
+          },
+          "explanation_reference_validity": {
+            "incidents": 9,
+            "cited": 82,
+            "valid": 82,
+            "validity": 1.0
+          },
+          "timings_s": {
+            "index_s": 0.0147,
+            "rules_s": 0.0313,
+            "correlation_s": 0.0382,
+            "agents_s": 0.0112,
+            "total_s": 0.0954
+          },
+          "events_per_second": 188608,
+          "per_gt": [
+            {
+              "scenario_id": "S202-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.636
+            },
+            {
+              "scenario_id": "S202-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S202-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S202-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S202-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S202-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S202-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 1.0
+            }
+          ]
+        },
+        "no_fusion": {
+          "alerts": 49,
+          "alert_precision": 0.5918,
+          "incidents_total": 20,
+          "predicted_incidents": 20,
+          "suppressed": 0,
+          "incident": {
+            "tp": 7,
+            "fp": 13,
+            "fn": 0,
+            "precision": 0.35,
+            "recall": 1.0,
+            "f1": 0.5185
+          },
+          "event_fpr": 0.008776,
+          "alert_reduction": 0.5918,
+          "stage_coverage": 0.9156,
+          "path_edges": {
+            "tp": 20,
+            "fp": 1,
+            "fn": 5,
+            "precision": 0.9524,
+            "recall": 0.8,
+            "f1": 0.8696
+          },
+          "detection_delay": {
+            "median_s": 0.0,
+            "max_s": 933.0,
+            "n": 7
+          },
+          "explanation_reference_validity": null,
+          "timings_s": {
+            "index_s": 0.015,
+            "rules_s": 0.0312,
+            "correlation_s": 0.0384,
+            "graph_s": 0.0047,
+            "total_s": 0.0925
+          },
+          "events_per_second": 194639,
+          "per_gt": [
+            {
+              "scenario_id": "S202-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.909
+            },
+            {
+              "scenario_id": "S202-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S202-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S202-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S202-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 0.5
+            },
+            {
+              "scenario_id": "S202-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S202-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 1.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 203,
+      "split": "heldout",
+      "events": 17947,
+      "ingest": {
+        "ok": 17947,
+        "reject": 4,
+        "duplicate": 23
+      },
+      "ingest_seconds": 0.202,
+      "gt_incidents": 7,
+      "dataset_files_sha256": {
+        "application.jsonl": "bcad015283b59efc7b46e0245015546841f675470050f3c4b08aed5c087feb8d",
+        "auth.csv": "2456b1964ffad82c9f3f281e421e9a600eb3328595196c4187f6eecb926f03e2",
+        "data_dictionary.md": "91dcdaaf70b0c3689e9a906b1bef51419c71095861c474e53c369b81862ef121",
+        "database.csv": "5e1804828758a8dad87a2717cfdb1c7d7cae9f598afdf8c54ffcec09222816c4",
+        "endpoint.jsonl": "c127b68873267d8df2c9aa110120aa8c9eb6d9cd29bd847e35f8700327087519",
+        "ground_truth_events.csv": "f5c35b20d0bc2bcb757f24a835d457f8b18da14b0dbade834809804d19cf6aa6",
+        "ground_truth_incidents.json": "60be85c1a9279a465d88e26ac8f93088992870cc01f1cc3927df86f338bae3f8",
+        "inventory.json": "1215d76e5fc649a9b220cd538f58072fc31b931f29457d8fc59207db78edd945",
+        "network.csv": "80c5f2a9c744616edae33af710ed2a4a2d4940fa6aa8bce21f3dfff968eb4c28",
+        "scenarios.json": "86900f2fba45f367e12eaa61dc38dd3c54ed2dadcab49fd48c6a7f5a27b250e8"
+      },
+      "modes": {
+        "rules": {
+          "alerts": 50,
+          "alert_precision": 0.6,
+          "incidents_total": 50,
+          "predicted_incidents": 50,
+          "suppressed": 0,
+          "incident": {
+            "tp": 7,
+            "fp": 43,
+            "fn": 0,
+            "precision": 0.14,
+            "recall": 1.0,
+            "f1": 0.2456
+          },
+          "event_fpr": 0.008657,
+          "alert_reduction": 0.0,
+          "stage_coverage": 0.4654,
+          "path_edges": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 18,
+            "precision": 1.0,
+            "recall": 0.3077,
+            "f1": 0.4706
+          },
+          "detection_delay": {
+            "median_s": 1366.1,
+            "max_s": 90800.8,
+            "n": 7
+          },
+          "explanation_reference_validity": null,
+          "timings_s": {
+            "index_s": 0.0266,
+            "rules_s": 0.0312,
+            "total_s": 0.0609
+          },
+          "events_per_second": 294491,
+          "per_gt": [
+            {
+              "scenario_id": "S203-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.091
+            },
+            {
+              "scenario_id": "S203-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 0.667
+            },
+            {
+              "scenario_id": "S203-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 0.667
+            },
+            {
+              "scenario_id": "S203-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 0.667
+            },
+            {
+              "scenario_id": "S203-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 0.5
+            },
+            {
+              "scenario_id": "S203-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 0.333
+            },
+            {
+              "scenario_id": "S203-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 0.333
+            }
+          ]
+        },
+        "correlation": {
+          "alerts": 50,
+          "alert_precision": 0.6,
+          "incidents_total": 24,
+          "predicted_incidents": 24,
+          "suppressed": 0,
+          "incident": {
+            "tp": 7,
+            "fp": 17,
+            "fn": 0,
+            "precision": 0.2917,
+            "recall": 1.0,
+            "f1": 0.4516
+          },
+          "event_fpr": 0.008657,
+          "alert_reduction": 0.52,
+          "stage_coverage": 0.8766,
+          "path_edges": {
+            "tp": 19,
+            "fp": 0,
+            "fn": 7,
+            "precision": 1.0,
+            "recall": 0.7308,
+            "f1": 0.8444
+          },
+          "detection_delay": {
+            "median_s": 161.8,
+            "max_s": 56146.0,
+            "n": 7
+          },
+          "explanation_reference_validity": null,
+          "timings_s": {
+            "index_s": 0.0143,
+            "rules_s": 0.0312,
+            "correlation_s": 0.0386,
+            "total_s": 0.0871
+          },
+          "events_per_second": 206165,
+          "per_gt": [
+            {
+              "scenario_id": "S203-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.636
+            },
+            {
+              "scenario_id": "S203-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S203-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S203-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S203-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 0.5
+            },
+            {
+              "scenario_id": "S203-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S203-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 1.0
+            }
+          ]
+        },
+        "full": {
+          "alerts": 50,
+          "alert_precision": 0.6,
+          "incidents_total": 22,
+          "predicted_incidents": 7,
+          "suppressed": 15,
+          "incident": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "event_fpr": 5.7e-05,
+          "alert_reduction": 0.86,
+          "stage_coverage": 0.987,
+          "path_edges": {
+            "tp": 22,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.8462,
+            "f1": 0.9167
+          },
+          "detection_delay": {
+            "median_s": 0.0,
+            "max_s": 658.2,
+            "n": 7
+          },
+          "explanation_reference_validity": {
+            "incidents": 7,
+            "cited": 85,
+            "valid": 85,
+            "validity": 1.0
+          },
+          "timings_s": {
+            "index_s": 0.0262,
+            "rules_s": 0.0316,
+            "correlation_s": 0.0388,
+            "agents_s": 0.01,
+            "graph_s": 0.0039,
+            "agents_rerun_s": 0.0029,
+            "total_s": 0.1133
+          },
+          "events_per_second": 158383,
+          "per_gt": [
+            {
+              "scenario_id": "S203-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.909
+            },
+            {
+              "scenario_id": "S203-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S203-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S203-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S203-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S203-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S203-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 1.0
+            }
+          ]
+        },
+        "no_graph": {
+          "alerts": 50,
+          "alert_precision": 0.6,
+          "incidents_total": 24,
+          "predicted_incidents": 9,
+          "suppressed": 15,
+          "incident": {
+            "tp": 7,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.7778,
+            "recall": 1.0,
+            "f1": 0.875
+          },
+          "event_fpr": 5.7e-05,
+          "alert_reduction": 0.82,
+          "stage_coverage": 0.9481,
+          "path_edges": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 6,
+            "precision": 1.0,
+            "recall": 0.7692,
+            "f1": 0.8696
+          },
+          "detection_delay": {
+            "median_s": 161.8,
+            "max_s": 56146.0,
+            "n": 7
+          },
+          "explanation_reference_validity": {
+            "incidents": 9,
+            "cited": 85,
+            "valid": 85,
+            "validity": 1.0
+          },
+          "timings_s": {
+            "index_s": 0.0145,
+            "rules_s": 0.031,
+            "correlation_s": 0.0392,
+            "agents_s": 0.0104,
+            "total_s": 0.0951
+          },
+          "events_per_second": 188756,
+          "per_gt": [
+            {
+              "scenario_id": "S203-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.636
+            },
+            {
+              "scenario_id": "S203-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S203-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S203-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S203-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S203-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S203-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 1.0
+            }
+          ]
+        },
+        "no_fusion": {
+          "alerts": 50,
+          "alert_precision": 0.6,
+          "incidents_total": 20,
+          "predicted_incidents": 20,
+          "suppressed": 0,
+          "incident": {
+            "tp": 7,
+            "fp": 13,
+            "fn": 0,
+            "precision": 0.35,
+            "recall": 1.0,
+            "f1": 0.5185
+          },
+          "event_fpr": 0.008657,
+          "alert_reduction": 0.6,
+          "stage_coverage": 0.9156,
+          "path_edges": {
+            "tp": 21,
+            "fp": 1,
+            "fn": 5,
+            "precision": 0.9545,
+            "recall": 0.8077,
+            "f1": 0.875
+          },
+          "detection_delay": {
+            "median_s": 0.0,
+            "max_s": 658.2,
+            "n": 7
+          },
+          "explanation_reference_validity": null,
+          "timings_s": {
+            "index_s": 0.0144,
+            "rules_s": 0.0313,
+            "correlation_s": 0.0385,
+            "graph_s": 0.0168,
+            "total_s": 0.1041
+          },
+          "events_per_second": 172368,
+          "per_gt": [
+            {
+              "scenario_id": "S203-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.909
+            },
+            {
+              "scenario_id": "S203-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S203-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S203-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S203-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 0.5
+            },
+            {
+              "scenario_id": "S203-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S203-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 1.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 204,
+      "split": "heldout",
+      "events": 18585,
+      "ingest": {
+        "ok": 18585,
+        "reject": 4,
+        "duplicate": 24
+      },
+      "ingest_seconds": 0.22,
+      "gt_incidents": 8,
+      "dataset_files_sha256": {
+        "application.jsonl": "d252852ae8babc92fedbe73ffeb61dd8ba5be7624319ecafad5fa63cfe37ef4e",
+        "auth.csv": "39a993f478593b66f9c3c7f7ff9714a02723cf83dcdf7cdba40c963a3c361e31",
+        "data_dictionary.md": "91dcdaaf70b0c3689e9a906b1bef51419c71095861c474e53c369b81862ef121",
+        "database.csv": "04a795aa531193b22ed4a62e7aadf4c28235d1566e1fe181674aa118dc084965",
+        "endpoint.jsonl": "bc1a79914dec6c703c7fd3a461bf8780e06cce4ff734a77305c79b9c69a4ce1f",
+        "ground_truth_events.csv": "839ebee761a588fb07948b390e88f4732b1d0b05858562eaa4aa062a45f8d0c1",
+        "ground_truth_incidents.json": "e9f10ca7e5479bf70884874bfb98df2a148ccb75ab970303ed4cc43a0d806276",
+        "inventory.json": "6fd47d857038c096eb3c146bd92cd7d7ee612869262a085caf523dc88bcd47cc",
+        "network.csv": "476bbd15569d9b48eb9fcd4f6a3dd1f9817029ffbf25e188fffbd8ed796c3ad7",
+        "scenarios.json": "bbb3a72283f88497238628427d7cecfe4e6b915a040add371f5c13277d314673"
+      },
+      "modes": {
+        "rules": {
+          "alerts": 51,
+          "alert_precision": 0.6275,
+          "incidents_total": 51,
+          "predicted_incidents": 51,
+          "suppressed": 0,
+          "incident": {
+            "tp": 8,
+            "fp": 43,
+            "fn": 0,
+            "precision": 0.1569,
+            "recall": 1.0,
+            "f1": 0.2712
+          },
+          "event_fpr": 0.008345,
+          "alert_reduction": 0.0,
+          "stage_coverage": 0.4489,
+          "path_edges": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 18,
+            "precision": 1.0,
+            "recall": 0.3077,
+            "f1": 0.4706
+          },
+          "detection_delay": {
+            "median_s": 1266.7,
+            "max_s": 100241.2,
+            "n": 8
+          },
+          "explanation_reference_validity": null,
+          "timings_s": {
+            "index_s": 0.0163,
+            "rules_s": 0.0339,
+            "total_s": 0.0539
+          },
+          "events_per_second": 344716,
+          "per_gt": [
+            {
+              "scenario_id": "S204-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.091
+            },
+            {
+              "scenario_id": "S204-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 0.667
+            },
+            {
+              "scenario_id": "S204-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 0.667
+            },
+            {
+              "scenario_id": "S204-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 0.667
+            },
+            {
+              "scenario_id": "S204-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 0.5
+            },
+            {
+              "scenario_id": "S204-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 0.333
+            },
+            {
+              "scenario_id": "S204-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 0.333
+            },
+            {
+              "scenario_id": "S204-08-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 0.333
+            }
+          ]
+        },
+        "correlation": {
+          "alerts": 51,
+          "alert_precision": 0.6275,
+          "incidents_total": 22,
+          "predicted_incidents": 22,
+          "suppressed": 0,
+          "incident": {
+            "tp": 7,
+            "fp": 15,
+            "fn": 1,
+            "precision": 0.3182,
+            "recall": 0.875,
+            "f1": 0.4667
+          },
+          "event_fpr": 0.008345,
+          "alert_reduction": 0.5686,
+          "stage_coverage": 0.8295,
+          "path_edges": {
+            "tp": 19,
+            "fp": 2,
+            "fn": 7,
+            "precision": 0.9048,
+            "recall": 0.7308,
+            "f1": 0.8085
+          },
+          "detection_delay": {
+            "median_s": 166.4,
+            "max_s": 58083.0,
+            "n": 7
+          },
+          "explanation_reference_validity": null,
+          "timings_s": {
+            "index_s": 0.0157,
+            "rules_s": 0.0469,
+            "correlation_s": 0.04,
+            "total_s": 0.1065
+          },
+          "events_per_second": 174526,
+          "per_gt": [
+            {
+              "scenario_id": "S204-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.636
+            },
+            {
+              "scenario_id": "S204-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S204-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S204-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S204-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S204-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": false,
+              "stage_coverage": 0.0
+            },
+            {
+              "scenario_id": "S204-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S204-08-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 1.0
+            }
+          ]
+        },
+        "full": {
+          "alerts": 51,
+          "alert_precision": 0.6275,
+          "incidents_total": 20,
+          "predicted_incidents": 7,
+          "suppressed": 13,
+          "incident": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.875,
+            "f1": 0.9333
+          },
+          "event_fpr": 5.6e-05,
+          "alert_reduction": 0.8627,
+          "stage_coverage": 0.8636,
+          "path_edges": {
+            "tp": 21,
+            "fp": 2,
+            "fn": 5,
+            "precision": 0.913,
+            "recall": 0.8077,
+            "f1": 0.8571
+          },
+          "detection_delay": {
+            "median_s": 30.0,
+            "max_s": 662.0,
+            "n": 7
+          },
+          "explanation_reference_validity": {
+            "incidents": 7,
+            "cited": 89,
+            "valid": 89,
+            "validity": 1.0
+          },
+          "timings_s": {
+            "index_s": 0.0152,
+            "rules_s": 0.0334,
+            "correlation_s": 0.0405,
+            "agents_s": 0.0117,
+            "graph_s": 0.0042,
+            "agents_rerun_s": 0.0036,
+            "total_s": 0.1086
+          },
+          "events_per_second": 171170,
+          "per_gt": [
+            {
+              "scenario_id": "S204-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.909
+            },
+            {
+              "scenario_id": "S204-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S204-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S204-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S204-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S204-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": false,
+              "stage_coverage": 0.0
+            },
+            {
+              "scenario_id": "S204-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S204-08-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 1.0
+            }
+          ]
+        },
+        "no_graph": {
+          "alerts": 51,
+          "alert_precision": 0.6275,
+          "incidents_total": 22,
+          "predicted_incidents": 9,
+          "suppressed": 13,
+          "incident": {
+            "tp": 7,
+            "fp": 2,
+            "fn": 1,
+            "precision": 0.7778,
+            "recall": 0.875,
+            "f1": 0.8235
+          },
+          "event_fpr": 5.6e-05,
+          "alert_reduction": 0.8235,
+          "stage_coverage": 0.8295,
+          "path_edges": {
+            "tp": 19,
+            "fp": 2,
+            "fn": 7,
+            "precision": 0.9048,
+            "recall": 0.7308,
+            "f1": 0.8085
+          },
+          "detection_delay": {
+            "median_s": 166.4,
+            "max_s": 58083.0,
+            "n": 7
+          },
+          "explanation_reference_validity": {
+            "incidents": 9,
+            "cited": 89,
+            "valid": 89,
+            "validity": 1.0
+          },
+          "timings_s": {
+            "index_s": 0.0152,
+            "rules_s": 0.0469,
+            "correlation_s": 0.0402,
+            "agents_s": 0.0113,
+            "total_s": 0.1137
+          },
+          "events_per_second": 163509,
+          "per_gt": [
+            {
+              "scenario_id": "S204-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.636
+            },
+            {
+              "scenario_id": "S204-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S204-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S204-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S204-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S204-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": false,
+              "stage_coverage": 0.0
+            },
+            {
+              "scenario_id": "S204-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S204-08-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 1.0
+            }
+          ]
+        },
+        "no_fusion": {
+          "alerts": 51,
+          "alert_precision": 0.6275,
+          "incidents_total": 19,
+          "predicted_incidents": 19,
+          "suppressed": 0,
+          "incident": {
+            "tp": 7,
+            "fp": 12,
+            "fn": 1,
+            "precision": 0.3684,
+            "recall": 0.875,
+            "f1": 0.5185
+          },
+          "event_fpr": 0.008345,
+          "alert_reduction": 0.6275,
+          "stage_coverage": 0.8636,
+          "path_edges": {
+            "tp": 21,
+            "fp": 2,
+            "fn": 5,
+            "precision": 0.913,
+            "recall": 0.8077,
+            "f1": 0.8571
+          },
+          "detection_delay": {
+            "median_s": 30.0,
+            "max_s": 662.0,
+            "n": 7
+          },
+          "explanation_reference_validity": null,
+          "timings_s": {
+            "index_s": 0.015,
+            "rules_s": 0.0332,
+            "correlation_s": 0.0403,
+            "graph_s": 0.0048,
+            "total_s": 0.0966
+          },
+          "events_per_second": 192358,
+          "per_gt": [
+            {
+              "scenario_id": "S204-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.909
+            },
+            {
+              "scenario_id": "S204-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S204-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S204-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S204-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S204-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": false,
+              "stage_coverage": 0.0
+            },
+            {
+              "scenario_id": "S204-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S204-08-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 1.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 205,
+      "split": "heldout",
+      "events": 17066,
+      "ingest": {
+        "ok": 17066,
+        "reject": 4,
+        "duplicate": 30
+      },
+      "ingest_seconds": 0.203,
+      "gt_incidents": 7,
+      "dataset_files_sha256": {
+        "application.jsonl": "72214377fe65d0373ef2b6bf08af703ff6ca48bf366fef43947022d473bd79d9",
+        "auth.csv": "d06311eb90b5ea99c6cef771104cd1a5a0e03255d1666d2b9bcf30e5f9aeb6bf",
+        "data_dictionary.md": "91dcdaaf70b0c3689e9a906b1bef51419c71095861c474e53c369b81862ef121",
+        "database.csv": "0a3eaadb6de550140b9eeafbe34db770094cd9269db1808121d2f30fdbb63c90",
+        "endpoint.jsonl": "c8b094b7cc2571fd8508135f3ad593d7c82382fac96e1dc09f5563edf1043e84",
+        "ground_truth_events.csv": "5406c46484c6b708bfcc592c79136f59f2e93e29111a15f2031408fbe3f9226b",
+        "ground_truth_incidents.json": "0855328869ee7d9f54f8088ad2a866e6a89a6f3bcf8756e320329ec00f8ac6ca",
+        "inventory.json": "6771972967316982ff4523f4fb3ea02711238eea94b342a91c96308d824616bf",
+        "network.csv": "f687713a6f0744cacdb227c59107b35a18213d1fddd71e6db8c522d2c1ff0b81",
+        "scenarios.json": "278898e9a1b4a89cab22e4de8771b9f78f94e3e5f3ec547fa7c6ec0fc3ac6ff4"
+      },
+      "modes": {
+        "rules": {
+          "alerts": 47,
+          "alert_precision": 0.617,
+          "incidents_total": 47,
+          "predicted_incidents": 47,
+          "suppressed": 0,
+          "incident": {
+            "tp": 7,
+            "fp": 40,
+            "fn": 0,
+            "precision": 0.1489,
+            "recall": 1.0,
+            "f1": 0.2593
+          },
+          "event_fpr": 0.00919,
+          "alert_reduction": 0.0,
+          "stage_coverage": 0.4654,
+          "path_edges": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 18,
+            "precision": 1.0,
+            "recall": 0.3077,
+            "f1": 0.4706
+          },
+          "detection_delay": {
+            "median_s": 1377.2,
+            "max_s": 95474.2,
+            "n": 7
+          },
+          "explanation_reference_validity": null,
+          "timings_s": {
+            "index_s": 0.0152,
+            "rules_s": 0.0308,
+            "total_s": 0.0492
+          },
+          "events_per_second": 346741,
+          "per_gt": [
+            {
+              "scenario_id": "S205-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.091
+            },
+            {
+              "scenario_id": "S205-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 0.667
+            },
+            {
+              "scenario_id": "S205-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 0.667
+            },
+            {
+              "scenario_id": "S205-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 0.667
+            },
+            {
+              "scenario_id": "S205-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 0.5
+            },
+            {
+              "scenario_id": "S205-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 0.333
+            },
+            {
+              "scenario_id": "S205-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 0.333
+            }
+          ]
+        },
+        "correlation": {
+          "alerts": 47,
+          "alert_precision": 0.617,
+          "incidents_total": 20,
+          "predicted_incidents": 20,
+          "suppressed": 0,
+          "incident": {
+            "tp": 7,
+            "fp": 13,
+            "fn": 0,
+            "precision": 0.35,
+            "recall": 1.0,
+            "f1": 0.5185
+          },
+          "event_fpr": 0.00919,
+          "alert_reduction": 0.5745,
+          "stage_coverage": 0.8766,
+          "path_edges": {
+            "tp": 20,
+            "fp": 15,
+            "fn": 6,
+            "precision": 0.5714,
+            "recall": 0.7692,
+            "f1": 0.6557
+          },
+          "detection_delay": {
+            "median_s": -0.0,
+            "max_s": 49138.5,
+            "n": 7
+          },
+          "explanation_reference_validity": null,
+          "timings_s": {
+            "index_s": 0.0258,
+            "rules_s": 0.0302,
+            "correlation_s": 0.0373,
+            "total_s": 0.0963
+          },
+          "events_per_second": 177234,
+          "per_gt": [
+            {
+              "scenario_id": "S205-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.636
+            },
+            {
+              "scenario_id": "S205-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S205-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S205-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S205-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 0.5
+            },
+            {
+              "scenario_id": "S205-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S205-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 1.0
+            }
+          ]
+        },
+        "full": {
+          "alerts": 47,
+          "alert_precision": 0.617,
+          "incidents_total": 18,
+          "predicted_incidents": 6,
+          "suppressed": 12,
+          "incident": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.8571,
+            "f1": 0.9231
+          },
+          "event_fpr": 0.007377,
+          "alert_reduction": 0.8723,
+          "stage_coverage": 0.8442,
+          "path_edges": {
+            "tp": 21,
+            "fp": 15,
+            "fn": 5,
+            "precision": 0.5833,
+            "recall": 0.8077,
+            "f1": 0.6774
+          },
+          "detection_delay": {
+            "median_s": -0.0,
+            "max_s": 136.9,
+            "n": 6
+          },
+          "explanation_reference_validity": {
+            "incidents": 6,
+            "cited": 97,
+            "valid": 97,
+            "validity": 1.0
+          },
+          "timings_s": {
+            "index_s": 0.0139,
+            "rules_s": 0.0303,
+            "correlation_s": 0.0368,
+            "agents_s": 0.0108,
+            "graph_s": 0.0041,
+            "agents_rerun_s": 0.0067,
+            "total_s": 0.1027
+          },
+          "events_per_second": 166123,
+          "per_gt": [
+            {
+              "scenario_id": "S205-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.909
+            },
+            {
+              "scenario_id": "S205-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S205-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": false,
+              "stage_coverage": 0.0
+            },
+            {
+              "scenario_id": "S205-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S205-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S205-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S205-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 1.0
+            }
+          ]
+        },
+        "no_graph": {
+          "alerts": 47,
+          "alert_precision": 0.617,
+          "incidents_total": 20,
+          "predicted_incidents": 8,
+          "suppressed": 12,
+          "incident": {
+            "tp": 7,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.875,
+            "recall": 1.0,
+            "f1": 0.9333
+          },
+          "event_fpr": 0.007377,
+          "alert_reduction": 0.8298,
+          "stage_coverage": 0.9481,
+          "path_edges": {
+            "tp": 21,
+            "fp": 15,
+            "fn": 5,
+            "precision": 0.5833,
+            "recall": 0.8077,
+            "f1": 0.6774
+          },
+          "detection_delay": {
+            "median_s": -0.0,
+            "max_s": 49138.5,
+            "n": 7
+          },
+          "explanation_reference_validity": {
+            "incidents": 8,
+            "cited": 97,
+            "valid": 97,
+            "validity": 1.0
+          },
+          "timings_s": {
+            "index_s": 0.0135,
+            "rules_s": 0.0419,
+            "correlation_s": 0.0364,
+            "agents_s": 0.0111,
+            "total_s": 0.103
+          },
+          "events_per_second": 165694,
+          "per_gt": [
+            {
+              "scenario_id": "S205-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.636
+            },
+            {
+              "scenario_id": "S205-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S205-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S205-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S205-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S205-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S205-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 1.0
+            }
+          ]
+        },
+        "no_fusion": {
+          "alerts": 47,
+          "alert_precision": 0.617,
+          "incidents_total": 17,
+          "predicted_incidents": 17,
+          "suppressed": 0,
+          "incident": {
+            "tp": 6,
+            "fp": 11,
+            "fn": 1,
+            "precision": 0.3529,
+            "recall": 0.8571,
+            "f1": 0.5
+          },
+          "event_fpr": 0.00919,
+          "alert_reduction": 0.6383,
+          "stage_coverage": 0.7727,
+          "path_edges": {
+            "tp": 20,
+            "fp": 16,
+            "fn": 6,
+            "precision": 0.5556,
+            "recall": 0.7692,
+            "f1": 0.6452
+          },
+          "detection_delay": {
+            "median_s": -0.0,
+            "max_s": 136.9,
+            "n": 6
+          },
+          "explanation_reference_validity": null,
+          "timings_s": {
+            "index_s": 0.0322,
+            "rules_s": 0.062,
+            "correlation_s": 0.0401,
+            "graph_s": 0.005,
+            "total_s": 0.1433
+          },
+          "events_per_second": 119114,
+          "per_gt": [
+            {
+              "scenario_id": "S205-01-healthcare_ransomware_chain",
+              "type": "healthcare_ransomware_chain",
+              "matched": true,
+              "stage_coverage": 0.909
+            },
+            {
+              "scenario_id": "S205-02-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S205-03-bruteforce_success",
+              "type": "bruteforce_success",
+              "matched": false,
+              "stage_coverage": 0.0
+            },
+            {
+              "scenario_id": "S205-04-compromised_account",
+              "type": "compromised_account",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S205-05-privileged_activity",
+              "type": "privileged_activity",
+              "matched": true,
+              "stage_coverage": 0.5
+            },
+            {
+              "scenario_id": "S205-06-db_exfiltration",
+              "type": "db_exfiltration",
+              "matched": true,
+              "stage_coverage": 1.0
+            },
+            {
+              "scenario_id": "S205-07-ransomware_like",
+              "type": "ransomware_like",
+              "matched": true,
+              "stage_coverage": 1.0
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "definitions": {
+    "evaluation_unit": "Incident. A: each rule alert is one predicted incident. B: each correlated alert group. C: each non-suppressed incident (suppressed incidents are negative predictions).",
+    "matching": "One-to-one greedy matching by record overlap with the ground-truth malicious scenarios; extra predictions overlapping an already-matched scenario (fragments) and predictions with no malicious overlap are false positives.",
+    "precision_recall_f1": "TP = matched predictions; FP = unmatched predictions; FN = unmatched ground-truth incidents. Micro-averaged over seeds, plus per-seed mean \u00b1 std.",
+    "event_fpr": "Benign records contained in positive predictions / all benign records.",
+    "alert_reduction": "1 \u2212 predicted incidents / rule alerts (always read together with recall).",
+    "stage_coverage": "Per ground-truth incident: share of its stages with at least one record in the matched prediction (0 if unmatched); averaged.",
+    "path_edges": "Directed entity\u2192entity moves (host:/ip:) observed in the reconstructed path vs the generator's expected path edges, micro P/R/F1; unmatched scenarios contribute all their edges as FN.",
+    "detection_delay": "Matched prediction's first alert detection time \u2212 first malicious record of the scenario (replay time, not wall-clock).",
+    "events_per_second": "Wall-clock throughput of the whole analysis (rules + correlation + agents + graph) for one 7-day dataset on the recorded hardware.",
+    "explanation_reference_validity": "Cited event IDs that exist and belong to the incident / all cited IDs. Validity of references does not establish that the reasoning is correct; see the analyst rubric."
+  },
+  "rubric": {
+    "instructions": "An analyst reviews each explanation against the cited events and scores 1-5 on each criterion. Scores are entered via POST /api/explanations/{incident_id}/review and summarised on the Evaluation page.",
+    "criteria": {
+      "correctness": "1 = contradicts the evidence; 3 = mostly supported with minor unsupported claims; 5 = every statement is supported by the cited events.",
+      "clarity": "1 = hard to follow; 3 = understandable with effort; 5 = an analyst can act on it immediately.",
+      "usefulness": "1 = no investigative value; 3 = helps prioritise; 5 = directly guides the next investigation steps."
+    }
+  }
+}

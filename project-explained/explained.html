@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CyberCortex AI Explained</title>
+<style>
+@page { size: A4; margin: 16mm 16mm 18mm 16mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #1d1d1b; background: #fff; }
+h1 { font-size: 30pt; line-height: 1.1; margin: 0 0 6pt; color: #12305e; }
+h2 { font-size: 17pt; color: #12305e; margin: 0 0 8pt; padding-bottom: 4pt; border-bottom: 2px solid #2a78d6; }
+h3 { font-size: 12.5pt; margin: 12pt 0 4pt; color: #12305e; }
+p { margin: 0 0 8pt; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; } li { margin-bottom: 3pt; }
+.page { page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+.cover { height: 255mm; display: flex; flex-direction: column; justify-content: center; }
+.cover .sub { font-size: 15pt; color: #52514e; margin-bottom: 26pt; }
+.cover .who { font-size: 11pt; color: #52514e; line-height: 1.6; }
+.box { border-radius: 8px; padding: 9pt 12pt; margin: 8pt 0 10pt; break-inside: avoid; }
+.idea { background: #eef3fb; border-left: 5px solid #2a78d6; }
+.note { background: #fdf1ea; border-left: 5px solid #eb6834; }
+.good { background: #e9f7f1; border-left: 5px solid #1baf7a; }
+.box b.t { display: block; margin-bottom: 3pt; }
+figure { margin: 8pt 0 12pt; break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; border: 1px solid #ddd; border-radius: 6px; }
+figcaption { font-size: 9.5pt; color: #52514e; margin-top: 4pt; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 10pt; break-inside: avoid; }
+th, td { border-bottom: 1px solid #ddd; padding: 5pt 6pt; text-align: left; vertical-align: top; }
+th { background: #f3f3f1; }
+.steps { counter-reset: s; list-style: none; padding: 0; }
+.steps li { counter-increment: s; position: relative; padding-left: 34pt; margin-bottom: 9pt; break-inside: avoid; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 24pt; height: 24pt; border-radius: 50%; background: #2a78d6; color: #fff; font-weight: bold; text-align: center; line-height: 24pt; }
+.big { font-size: 26pt; font-weight: bold; color: #2a78d6; line-height: 1; }
+.stats { display: flex; gap: 10pt; margin: 8pt 0 12pt; }
+.stat { flex: 1; background: #f6f8fc; border-radius: 8px; padding: 10pt; text-align: center; }
+.stat .lbl { font-size: 9.5pt; color: #52514e; margin-top: 4pt; }
+.two { display: flex; gap: 12pt; } .two > * { flex: 1; }
+code { background: #f3f3f1; padding: 1pt 4pt; border-radius: 3px; font-size: 9.5pt; }
+pre { background: #f3f3f1; padding: 8pt 10pt; border-radius: 6px; font-size: 9.5pt; white-space: pre-wrap; break-inside: avoid; }
+.small { font-size: 9.5pt; color: #52514e; }
+</style>
+</head>
+<body>
+
+<!-- 1. cover -->
+<section class="page cover">
+  <h1>CyberCortex AI</h1>
+  <div class="sub">The whole project explained in simple words<br>— what it does, how it works, and what we found</div>
+  <figure><img src="../images/screenshots/01_dashboard.png" style="width:100%"></figure>
+  <div class="who">
+    Team 02 · A. Santhosh, T. Sumana, T. Vamsi, Y. Harshavardhan<br>
+    Guide: Dr. P. Bharath Kumar<br>
+    Department of Computer Science and Engineering, VNR Vignana Jyothi Institute of Engineering and Technology
+  </div>
+</section>
+
+<!-- 2. problem -->
+<section class="page">
+  <h2>1. The problem in one page</h2>
+  <p>Every hospital, bank or company has computers that keep <b>logs</b>: small diary entries such as "user X logged in", "file Y was renamed" or "10 GB were sent to the internet". Security tools read these logs and raise an <b>alert</b> whenever something looks odd.</p>
+  <p>The trouble is that there are <b>far too many alerts</b>. Most are harmless (a forgotten password, an approved software update), and a security analyst can only check a few of them. Meanwhile a real attack does not show up as one big alarm. It looks like <b>many small, separate alerts</b> spread over different systems and many hours.</p>
+
+  <div class="box idea"><b class="t">An everyday picture</b>
+  Imagine a building with many guards. One guard sees a stranger at the gate, another sees a door opened at night, a third sees a heavy bag leaving through the back. Each one alone looks minor. Only when someone <b>puts the three reports together</b> does it become clear that a burglary is happening. CyberCortex is that "someone" who joins the reports.</div>
+
+  <h3>A real-world example: ransomware in healthcare</h3>
+  <p>In 2024, attackers broke into Change Healthcare, a large US health-payment company, and caused months of disruption. Attacks like this follow steps:</p>
+  <ol>
+    <li>Log in remotely with a stolen password (no second factor, MFA, was required).</li>
+    <li>Look around the network and steal more passwords.</li>
+    <li>Move from computer to computer.</li>
+    <li>Copy patient and payment data and send it out.</li>
+    <li>Lock (encrypt) the files and demand a ransom.</li>
+  </ol>
+  <p>Each step leaves traces in a <b>different</b> log. Our goal was to build a system that notices these steps, links them into <b>one story</b>, and explains that story clearly to a human.</p>
+
+  <div class="box note"><b class="t">Safety note</b>
+  We did not attack anything. All attack activity in our project is <b>fake log text</b> about a made-up hospital ("Northwind Health Services"). Our scenario is only <i>inspired by</i> the public reports of the Change Healthcare attack.</div>
+</section>
+
+<!-- 3. idea / pipeline -->
+<section class="page">
+  <h2>2. How CyberCortex works (the big idea)</h2>
+  <p>Think of it as an assembly line. Logs go in on the left; a short list of explained incidents comes out on the right.</p>
+  <figure><img src="../research-paper/figures/paper_fig_architecture.png" style="width:100%"><figcaption>The CyberCortex pipeline. Top row: the steps. Bottom row: where things are stored.</figcaption></figure>
+
+  <ol class="steps">
+    <li><b>Collect and clean the logs (ingestion).</b> Five kinds of logs arrive in different formats. We convert each line into one common shape (time, user, computer, IP address, action …). Broken lines are kept aside with the reason, and exact duplicates are counted, not stored twice. We also remember exactly which file and line every event came from.</li>
+    <li><b>Raise alerts (rules).</b> 20 simple rules look for suspicious things, for example "many failed logins in a few minutes" or "a program read the password memory of Windows".</li>
+    <li><b>Group related alerts (correlation).</b> Alerts that share the same user, computer or IP address within a few hours are grouped together. Some steps also have to happen in a sensible order, like "many failed logins, <i>then</i> a successful login".</li>
+    <li><b>Six "expert" agents look at each group</b> (next page). Each one checks its own speciality and writes down what it found and which log lines prove it.</li>
+    <li><b>Join groups using a map of connections (knowledge graph).</b> If the computer that was attacked in one group starts attacking others in the next group, the two groups belong to the same attack.</li>
+    <li><b>Explain the result.</b> For each incident we draw the attack path step by step and write a plain explanation, separating "what the logs show" from "what we conclude".</li>
+  </ol>
+
+  <div class="box idea"><b class="t">Important design rule</b>
+  The correct answers used for testing (which events were really attacks) are removed when data is loaded and stored separately. The detection code is <b>never allowed to see them</b>, and an automatic test checks this. Otherwise our results would be cheating.</div>
+</section>
+
+<!-- 4. agents -->
+<section class="page">
+  <h2>3. The six agents</h2>
+  <p>An "agent" here is a small program with one job, like a specialist doctor. They all read and write the same shared case file for the incident. They are normal, predictable code, not a chatbot.</p>
+  <table>
+    <tr><th style="width:24%">Agent</th><th>Its question</th><th style="width:34%">Example finding</th></tr>
+    <tr><td><b>Identity</b></td><td>Are logins normal for this person?</td><td>"m.ortiz logged in from a new device without MFA."</td></tr>
+    <tr><td><b>Network</b></td><td>Is the traffic unusual?</td><td>"4.2 GB sent to an address never seen before."</td></tr>
+    <tr><td><b>Endpoint</b></td><td>What happened on the computer itself?</td><td>"298 files renamed in 83 seconds."</td></tr>
+    <tr><td><b>Threat Intel</b></td><td>Does anything match a list of known bad items?</td><td>"This file fingerprint is on our watch-list."</td></tr>
+    <tr><td><b>Triage</b></td><td>How serious is it, and is there an innocent reason?</td><td>"Risk 96/100, Critical." Or: "This was an approved backup, so ignore."</td></tr>
+    <tr><td><b>Investigation</b></td><td>What is the full story, step by step?</td><td>"9 steps over 25 hours on 9 computers."</td></tr>
+  </table>
+
+  <div class="box good"><b class="t">Why the Triage agent matters so much</b>
+  Many alerts have an innocent explanation: a planned software update, an authorised security scan, a backup to an approved company. The Triage agent checks a list of such approved activities. If <b>every</b> alert in a group is explained this way, the group is set aside as harmless (but still shown, with the reason). In our tests this one step removed most of the false alarms.</div>
+
+  <figure><img src="../images/screenshots/06_multi_agent_center.png" style="width:55%"><figcaption>The Multi-Agent Center screen: each agent, its latest finding, and a record of every run.</figcaption></figure>
+</section>
+
+<!-- 5. outputs -->
+<section class="page">
+  <h2>4. What the analyst sees</h2>
+  <h3>The attack path</h3>
+  <p>The steps of the attack in time order, each with the attack technique name (from the public MITRE ATT&amp;CK list), the time, and how many log lines prove it. A solid arrow means the logs directly connect two steps; a dashed arrow would mean the link is only a guess.</p>
+  <figure><img src="../research-paper/figures/paper_fig_attack_path.png" style="width:78%"><figcaption>The main ransomware incident: from a remote login without MFA to files being encrypted.</figcaption></figure>
+  <div class="box note"><b class="t">Honest wording</b>
+  "B happened after A" does not prove "A caused B". The system says this on every step instead of claiming more than the logs show.</div>
+
+  <h3>The connection map (knowledge graph)</h3>
+  <p>Users, computers, IP addresses, alerts and findings drawn as dots, with lines for "logged in to", "connected to" and so on. Clicking a line shows the exact log lines behind it.</p>
+  <figure><img src="../images/screenshots/07_knowledge_graph.png" style="width:62%"><figcaption>Knowledge Graph screen with filters by incident, type, time and relationship.</figcaption></figure>
+</section>
+
+<section class="page">
+  <h3>The explanation</h3>
+  <p>Every incident gets a written explanation in three separate parts, so a reader always knows what is fact and what is opinion:</p>
+  <ul>
+    <li><b>Observations</b>: facts from the logs, each with the event IDs that prove it.</li>
+    <li><b>Inferences</b>: what the agents conclude, with how confident they are and why.</li>
+    <li><b>Recommendations</b>: what to do next (isolate a computer, reset a password, block an address).</li>
+  </ul>
+  <p>It also lists <b>innocent explanations</b> it considered and <b>missing evidence</b>. An AI language model (LLM) can optionally rewrite the summary, but its text is thrown away unless every sentence points to real log lines from the incident. By default the LLM is switched off.</p>
+  <figure><img src="../images/screenshots/09_explainable_ai.png" style="width:80%"><figcaption>Explainable AI screen: observations, inferences and benign context kept apart.</figcaption></figure>
+  <p>Analysts can also download a full <b>report</b> (JSON or printable web page) and rate each explanation from 1 to 5 for correctness, clarity and usefulness.</p>
+</section>
+
+<!-- 6. data -->
+<section class="page">
+  <h2>5. The data we used</h2>
+  <table>
+    <tr><th style="width:23%">Dataset</th><th>What it is</th><th style="width:30%">What it can test</th></tr>
+    <tr><td><b>Our synthetic hospital</b></td><td>Fake but realistic logs from 5 sources for 7 days (about 18,000 lines per run). It contains 7 attack stories and 8 "look-alikes" that seem suspicious but are innocent. The right answers are kept in a separate file.</td><td>Everything: grouping, agents, graph, attack paths, explanations.</td></tr>
+    <tr><td><b>CIC-IDS2017</b></td><td>A well-known public collection of real network traffic (2.3 million connections, Tue–Fri) with labelled attacks.</td><td>Only the network rules and grouping, because it has no user, computer or file logs.</td></tr>
+    <tr><td><b>MSCAD</b></td><td>A public dataset of attack traffic statistics. It has no times or addresses.</td><td>Only simple classification ("which attack type is this?").</td></tr>
+  </table>
+  <div class="box idea"><b class="t">Why make our own data?</b>
+  No public dataset we could find has all five kinds of logs from the same organisation <b>and</b> a full answer key for each attack story. So we wrote a generator. It uses a "seed" number: the same seed always gives the same data, so results can be repeated exactly.</div>
+  <h3>Fair testing</h3>
+  <ul>
+    <li><b>Practice seeds (101–103):</b> we tuned all rules and settings on these.</li>
+    <li><b>Exam seeds (201–205):</b> after freezing the settings, we tested once on these new runs and did not change anything afterwards, even when we saw mistakes.</li>
+  </ul>
+  <p>This is like studying on old question papers and then sitting a new exam, instead of seeing the exam questions in advance.</p>
+</section>
+
+<!-- 7. results -->
+<section class="page">
+  <h2>6. Results in plain words</h2>
+  <p>We compared three versions of the system on the exam seeds (36 real attack stories in total):</p>
+  <ul>
+    <li><b>A: rules only</b> (every alert is its own case),</li>
+    <li><b>B: rules + grouping</b>,</li>
+    <li><b>C: the full CyberCortex</b> (grouping + six agents + graph).</li>
+  </ul>
+  <div class="stats">
+    <div class="stat"><div class="big">246 → 34</div><div class="lbl">cases an analyst must check<br>(rules alone vs full system)</div></div>
+    <div class="stat"><div class="big">34 / 36</div><div class="lbl">real attacks found<br>by the full system</div></div>
+    <div class="stat"><div class="big">0</div><div class="lbl">false cases left<br>by the full system</div></div>
+  </div>
+  <figure><img src="../research-paper/figures/paper_fig_workload.png" style="width:66%"><figcaption>Cases to check for each version. "R" is recall: the share of real attacks that were found.</figcaption></figure>
+  <table>
+    <tr><th>Version</th><th>Cases to check</th><th>Real attacks found</th><th>How many cases were real</th><th>Overall score (F1)</th></tr>
+    <tr><td>A: rules only</td><td>246</td><td>36 of 36</td><td>15%</td><td>0.26</td></tr>
+    <tr><td>B: + grouping</td><td>112</td><td>35 of 36</td><td>31%</td><td>0.47</td></tr>
+    <tr><td><b>C: full system</b></td><td><b>34</b></td><td>34 of 36</td><td><b>100%</b></td><td><b>0.97</b></td></tr>
+  </table>
+  <p class="small">F1 is one number between 0 and 1 that balances "did we find the attacks?" and "were our cases real?". 1 is perfect.</p>
+  <p><b>In short:</b> the full system cut the analyst's work by about <b>86%</b> and still found 34 of the 36 attacks. Turning off parts of the system showed that the agents plus the "innocent explanation" check gave most of the improvement.</p>
+</section>
+
+<section class="page">
+  <h3>The two mistakes</h3>
+  <ul>
+    <li>A small "data theft from the database" story got mixed into a bigger, unrelated case.</li>
+    <li>A "password guessing" story was wrongly joined to another attack by the graph step. So the graph step makes the list shorter, but it can occasionally join things it should not.</li>
+  </ul>
+
+  <h3>On real public traffic (CIC-IDS2017): an honest negative result</h3>
+  <p>Grouping still helped a lot for big, repetitive attacks: for example, all the flooding (DDoS) traffic was turned into exactly the right 2 cases. But our rules were designed for our fake hospital, and they did not fit this real network: one rule ("someone is scanning many computers") fired on busy normal computers, so about <b>9 out of 10 normal connections</b> ended up inside a suspicious case. Web attacks (like SQL injection) were not seen at all, because traffic-volume rules cannot see what is inside a web request.</p>
+  <div class="box note"><b class="t">What this teaches</b>
+  Rules have to be re-tuned for every new network on its own normal traffic. We deliberately did <b>not</b> re-tune after seeing these results, because that would be cheating on the test.</div>
+
+  <h3>On MSCAD</h3>
+  <p>Simple machine-learning models (decision tree, random forest) could name the attack type of most traffic correctly (overall score 0.82), but struggled with the two rarest types, which had only 45 and 28 examples.</p>
+
+  <h3>Speed</h3>
+  <p>The whole pipeline handled about <b>163,000 log lines per second</b> on a normal laptop, so a full week of hospital logs takes about a tenth of a second.</p>
+</section>
+
+<!-- 8. limits -->
+<section class="page">
+  <h2>7. Limits, honestly</h2>
+  <ul>
+    <li><b>We wrote both the fake data and the detector.</b> Even with separate exam seeds, the system was tested on data made by the same generator. Real hospitals are messier, so treat the 0.97 score as a best case, not a promise.</li>
+    <li><b>Small test.</b> 36 attack stories is not many; one more mistake changes the score noticeably.</li>
+    <li><b>Hand-written rules</b> must be tuned for each new place (as CIC-IDS2017 showed).</li>
+    <li><b>The risk score (0–100) is a reasoned guess</b> from weighted factors, not a measured probability.</li>
+    <li><b>Explanations always point to real log lines</b>, but whether the reasoning is right still needs a human to check. We built the 1–5 rating screen, but have not collected ratings yet.</li>
+    <li><b>Not tested:</b> the optional AI language model with a real provider, and the optional Neo4j graph database.</li>
+  </ul>
+
+  <h2 style="margin-top:16pt">8. What could come next</h2>
+  <ul>
+    <li>Tune every rule automatically on a few days of normal traffic from each new network.</li>
+    <li>Test on real, linked logs from an actual security team.</li>
+    <li>Collect ratings from several analysts on the explanations.</li>
+    <li>Make the graph-joining step more careful, to avoid the wrong join we saw.</li>
+  </ul>
+</section>
+
+<!-- 9. tech + run + glossary -->
+<section class="page">
+  <h2>9. What it is built with</h2>
+  <table>
+    <tr><th style="width:26%">Part</th><th>Technology</th></tr>
+    <tr><td>Screens (frontend)</td><td>React + TypeScript web app: dashboard, events, incidents, agents, knowledge graph, attack paths, explanations, reports, evaluation</td></tr>
+    <tr><td>Server (backend)</td><td>Python with FastAPI (49 web endpoints)</td></tr>
+    <tr><td>Storage</td><td>SQLite: one file, no separate database server</td></tr>
+    <tr><td>Analysis</td><td>Python code for rules, grouping, agents, graph, paths and explanations; scikit-learn for the MSCAD models</td></tr>
+    <tr><td>Quality checks</td><td>46 automatic tests, including the "never peek at the answers" test</td></tr>
+  </table>
+
+  <h3>How to run it on a laptop</h3>
+<pre># terminal 1: backend
+cd cybercortex-ai-backend
+.venv/bin/cybercortex demo      # create the fake hospital data and analyse it (once)
+.venv/bin/cybercortex serve     # start the server
+
+# terminal 2: frontend
+cd cybercortex-ai-frontend
+npm run dev                     # then open http://localhost:5173</pre>
+
+  </section>
+<section class="page">
+  <h2>10. Mini glossary</h2>
+  <table>
+    <tr><td style="width:26%"><b>Log</b></td><td>A diary line written by a computer about something that happened.</td></tr>
+    <tr><td><b>Alert</b></td><td>A warning raised when a rule spots something suspicious.</td></tr>
+    <tr><td><b>Incident</b></td><td>A group of related alerts that together tell one story.</td></tr>
+    <tr><td><b>SOC</b></td><td>Security Operations Centre: the team that watches alerts.</td></tr>
+    <tr><td><b>Ransomware</b></td><td>Malware that locks files and demands payment.</td></tr>
+    <tr><td><b>MFA</b></td><td>Multi-factor authentication: a second check after the password, such as a phone code.</td></tr>
+    <tr><td><b>MITRE ATT&amp;CK</b></td><td>A public list that names and numbers attacker techniques (e.g. T1486 = encrypting data).</td></tr>
+    <tr><td><b>Knowledge graph</b></td><td>A map of things (users, computers) and how they are connected.</td></tr>
+    <tr><td><b>Precision / Recall / F1</b></td><td>Share of our cases that were real / share of real attacks we found / one number combining both.</td></tr>
+    <tr><td><b>False positive</b></td><td>A case we raised that turned out to be harmless.</td></tr>
+  </table>
+</section>
+
+</body>
+</html>

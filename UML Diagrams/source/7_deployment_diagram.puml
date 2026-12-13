@@ -1,0 +1,80 @@
+@startuml
+!include style.iuml
+title CyberCortex AI – Deployment Diagram
+skinparam nodesep 40
+skinparam ranksep 60
+
+node "Organization Network\n<<on-premise / cloud>>" as ORG {
+  node "Firewall / IDS / VPN\n<<device>>" as FW
+  node "Endpoints & Servers\n<<device>>" as EP {
+    artifact "Log Forwarder Agent" as LFA
+  }
+  node "Identity Server\n(AD / Azure AD)\n<<device>>" as IDS
+  node "App / DB / Cloud\nServices" as APPS
+}
+
+node "Ingestion Server\n<<execution environment: Python>>" as INGS {
+  component "Log Collector" as LC
+  component "Parser & Normalizer" as PN
+  component "Validator & Enricher" as VE
+}
+
+node "Analytics Server\n<<execution environment: Python>>" as ANS {
+  component "Correlation Engine" as CE
+  component "ML Detection Model" as MLM
+  component "Attack Path Analyzer" as APA
+}
+
+node "AI Agent Server\n<<execution environment: Python>>" as AGS {
+  component "Planner Agent" as PLA
+  component "Specialist Agents\n(Identity, Network, Endpoint,\nThreat Intel, Triage, Investigation)" as SPA
+  component "XAI Engine" as XAIE
+}
+
+node "Database Server" as DBS {
+  database "Raw Log Store\n(Data Lake)" as RLS
+  database "Event Database" as EVDB
+  database "Graph Database\n(Knowledge Graph)" as GDB
+}
+
+node "Application Server\n<<web server>>" as APPSRV {
+  component "REST API Backend" as API
+  component "Notification Service" as NS
+}
+
+node "Analyst Workstation\n<<device>>" as WS {
+  component "Web Browser\n(Incident Dashboard UI)" as BR
+}
+
+cloud "External Services" as EXT {
+  node "Threat Intel Feeds\n(STIX/TAXII)" as TIF
+  node "MITRE ATT&CK /\nCVE Database" as MIT
+  node "LLM API" as LLMAPI
+}
+
+FW --> LC : Syslog / TLS
+LFA --> LC : HTTPS / TLS
+IDS --> LC : Event logs
+APPS --> LC : API / Logs
+LC --> PN
+PN --> VE
+VE --> RLS
+VE --> EVDB
+TIF --> VE : HTTPS
+MIT --> VE : HTTPS
+CE --> EVDB : query
+MLM --> EVDB
+CE --> GDB : write entities
+APA --> GDB : graph query
+CE --> PLA : incidents (REST)
+PLA --> SPA
+SPA --> GDB
+SPA --> XAIE
+SPA --> LLMAPI : HTTPS
+XAIE --> API
+API --> EVDB
+API --> GDB
+API --> NS
+BR --> API : HTTPS (REST / WebSocket)
+NS --> BR : alerts
+@enduml

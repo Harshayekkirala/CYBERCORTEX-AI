@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/cybercortex.db*
+data/raw/**/*.csv
+data/raw/**/*.zip
+data/synthetic/
+data/evaluation/
+data/uploads/
+data/exports/
+.env

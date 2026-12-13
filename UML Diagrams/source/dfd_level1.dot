@@ -1,0 +1,49 @@
+digraph DFD1 {
+  graph [fontname="Arial", fontsize=26, labelloc=t, label=<<B>CyberCortex AI – Data Flow Diagram (Level 1)</B>>, fontcolor="#1E3A5F", pad=0.4, bgcolor="white", splines=true, overlap=false, layout=neato];
+  node [fontname="Arial", fontsize=15];
+  edge [fontname="Arial", fontsize=12.5, color="#1E3A5F", fontcolor="#1b2b3d", penwidth=1.5];
+
+  node [shape=box, style="filled", fillcolor="#DCE8F5", color="#1E3A5F", penwidth=2, width=2.2, height=0.8];
+  LS [pos="0,6!", label="Log Sources"];
+  TI [pos="0,1.6!", label="Threat Intel Feeds"];
+  AN [pos="21,6!", label="SOC Analyst"];
+  AD [pos="0,8.3!", label="Administrator"];
+
+  node [shape=box, style="rounded,filled", fillcolor="#FFF4D6", color="#1E3A5F", penwidth=2, width=2.3, height=1.0];
+  P1 [pos="3.6,6!", label=<<B>1.0</B><BR/>Collect &amp;<BR/>Pre-process Logs>];
+  P2 [pos="10.6,6!", label=<<B>2.0</B><BR/>Correlate &amp;<BR/>Detect Threats>];
+  P3 [pos="14.8,6!", label=<<B>3.0</B><BR/>Build Knowledge<BR/>Graph>];
+  P4 [pos="7.2,1.6!", label=<<B>4.0</B><BR/>Multi-Agent<BR/>Analysis>];
+  P5 [pos="12.4,1.6!", label=<<B>5.0</B><BR/>Attack-Path Analysis<BR/>&amp; XAI>];
+  P6 [pos="17.6,3.8!", label=<<B>6.0</B><BR/>Present &amp;<BR/>Report>];
+  P7 [pos="17.6,8.3!", label=<<B>7.0</B><BR/>Learn from<BR/>Feedback>];
+
+  node [shape=plain, style="", width=0, height=0];
+  D1 [pos="3.6,8.3!", label=<<TABLE BORDER="2" SIDES="TBL" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#B5743A" BGCOLOR="#FCE9D6"><TR><TD SIDES="R" BORDER="2"><B>D1</B></TD><TD>Raw Log Store</TD></TR></TABLE>>];
+  D2 [pos="7.5,6!", label=<<TABLE BORDER="2" SIDES="TBL" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#B5743A" BGCOLOR="#FCE9D6"><TR><TD SIDES="R" BORDER="2"><B>D2</B></TD><TD>Event Database</TD></TR></TABLE>>];
+  D3 [pos="14.8,3.8!", label=<<TABLE BORDER="2" SIDES="TBL" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#B5743A" BGCOLOR="#FCE9D6"><TR><TD SIDES="R" BORDER="2"><B>D3</B></TD><TD>Knowledge Graph</TD></TR></TABLE>>];
+  D4 [pos="10.6,3.8!", label=<<TABLE BORDER="2" SIDES="TBL" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#B5743A" BGCOLOR="#FCE9D6"><TR><TD SIDES="R" BORDER="2"><B>D4</B></TD><TD>Incident Store</TD></TR></TABLE>>];
+  D5 [pos="10.6,8.3!", label=<<TABLE BORDER="2" SIDES="TBL" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" COLOR="#B5743A" BGCOLOR="#FCE9D6"><TR><TD SIDES="R" BORDER="2"><B>D5</B></TD><TD>Rules &amp; ML Models</TD></TR></TABLE>>];
+
+  LS -> P1 [label="raw logs"];
+  TI -> P1 [label="GeoIP / MITRE mappings"];
+  AD -> P1 [label="data-source config"];
+  P1 -> D1 [label="raw logs"];
+  P1 -> D2 [label="normalized events"];
+  D2 -> P2 [label="events"];
+  D5 -> P2 [label="rules & models"];
+  P2 -> D4 [label="incidents"];
+  P2 -> P3 [label="incident entities"];
+  P3 -> D3 [label="entities & relations"];
+  D3 -> P4 [label="related entities"];
+  TI -> P4 [label="threat intel (IOCs, TTPs)"];
+  P4 -> D4 [dir=both, label="incident context /\nfindings, severity"];
+  P4 -> P5 [label="investigation findings"];
+  D3 -> P5 [label="graph paths"];
+  P5 -> D4 [label="attack path, explanation,\nrecommendations"];
+  D4 -> P6 [label="incident details"];
+  P6 -> AN [label="alerts, dashboard, reports"];
+  AN -> P7 [label="verdict & feedback"];
+  P7 -> D5 [label="retrained models / tuned rules", color="#B23B3B", fontcolor="#B23B3B", style=dashed];
+  P7 -> D3 [label="graph updates", color="#B23B3B", fontcolor="#B23B3B", style=dashed];
+}

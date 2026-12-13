@@ -1,0 +1,70 @@
+@startuml
+!include style.iuml
+title CyberCortex AI – Activity Diagram (Threat Detection & Investigation Workflow)
+
+|#EAF2FB|Data Sources|
+start
+:Generate security logs
+(network, endpoint, identity,
+application, database, cloud);
+|#EEF7EA|Ingestion & Processing|
+:Collect raw logs;
+:Parse log formats;
+:Normalize to common schema;
+if (Valid event?) then (no)
+  :Discard / log parsing error;
+  stop
+else (yes)
+endif
+:Enrich event
+(GeoIP, asset info, MITRE mapping);
+:Store in Raw Log Store & Event DB;
+|#FFF7E6|Correlation & Detection|
+:Aggregate events in time window;
+:Apply rule-based correlation
+and ML-based detection;
+if (Suspicious pattern found?) then (no)
+  :Mark as benign;
+  stop
+else (yes)
+endif
+:Construct incident from correlated alerts;
+:Update Knowledge Graph
+(users, devices, IPs, techniques);
+|#FDECEC|Multi-Agent AI|
+:Planner Agent creates analysis plan;
+fork
+  :Identity Agent
+  analyses logins & privileges;
+fork again
+  :Network Agent
+  analyses traffic & connections;
+fork again
+  :Endpoint Agent
+  analyses hosts & processes;
+fork again
+  :Threat Intel Agent
+  matches IOCs & TTPs;
+end fork
+:Merge findings into shared incident context;
+:Triage Agent assigns severity & priority;
+:Investigation Agent performs
+attack-path analysis;
+:Generate evidence-based explanation
+and recommended actions;
+|#E8F6F6|SOC Analyst|
+:Receive alert on dashboard;
+:Review attack path & XAI evidence;
+if (True positive?) then (yes)
+  :Confirm incident;
+  :Apply recommended response actions;
+  :Export incident report;
+else (no)
+  :Mark as false positive;
+endif
+:Submit feedback;
+|#EDEFF2|Feedback & Learning|
+:Update Knowledge Graph & labels;
+:Retrain ML model / tune correlation rules;
+stop
+@enduml

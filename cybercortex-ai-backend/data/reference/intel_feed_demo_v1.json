@@ -1,0 +1,18 @@
+{
+  "feed": "CyberCortex Demonstration Feed",
+  "version": "demo-1.0",
+  "published": "2026-10-01",
+  "demo": true,
+  "disclaimer": "DEMONSTRATION INDICATORS ONLY. Authored for the synthetic Northwind Health dataset using RFC 5737 documentation addresses and the reserved .example TLD. They do not describe real infrastructure and must not be used for blocking decisions.",
+  "indicators": [
+    {"type": "IP", "value": "203.0.113.77", "severity": "High", "confidence": 75, "tags": ["remote-access-abuse"], "techniques": ["T1133"], "description": "Demo: address associated with remote-portal logins without MFA in a synthetic campaign."},
+    {"type": "IP", "value": "198.51.100.23", "severity": "Critical", "confidence": 80, "tags": ["data-staging", "exfiltration"], "techniques": ["T1048"], "description": "Demo: synthetic data-staging infrastructure."},
+    {"type": "IP", "value": "192.0.2.44", "severity": "High", "confidence": 85, "tags": ["password-spray"], "techniques": ["T1110.003"], "description": "Demo: synthetic password-spraying node."},
+    {"type": "IP", "value": "203.0.113.140", "severity": "High", "confidence": 70, "tags": ["payload-hosting"], "techniques": ["T1071.001"], "description": "Demo: synthetic payload host."},
+    {"type": "IP", "value": "198.51.100.57", "severity": "Medium", "confidence": 60, "tags": ["brute-force"], "techniques": ["T1110.001"], "description": "Demo: synthetic brute-force source."},
+    {"type": "IP", "value": "192.0.2.97", "severity": "Medium", "confidence": 55, "tags": ["scanning"], "techniques": [], "description": "Demo: synthetic scanning source."},
+    {"type": "File Hash", "value": "e3b7c1d4f09a2b6c8e1f3a5d7c9b0e2f4a6c8d0e1f3b5a7c9d1e3f5a7b9c9a4f", "severity": "Critical", "confidence": 85, "tags": ["credential-dumping"], "techniques": ["T1003.001"], "description": "Demo: SHA-256 of a synthetic credential-dumping tool (svchelper.exe)."},
+    {"type": "Domain", "value": "files.storage-sync.example", "severity": "Medium", "confidence": 60, "tags": ["personal-cloud"], "techniques": [], "description": "Demo: consumer file-sharing domain (context only)."},
+    {"type": "IP", "value": "192.0.2.200", "severity": "Low", "confidence": 45, "tags": ["anonymiser"], "techniques": [], "description": "Demo: anonymising relay exit (context only)."}
+  ]
+}

@@ -1,0 +1,72 @@
+@startuml
+!include style.iuml
+title CyberCortex AI – Sequence Diagram (Incident Detection & Investigation)
+autonumber "<b>0."
+skinparam maxMessageSize 170
+
+actor "SOC Analyst" as AN
+participant "Log Sources\n(Network, Endpoint,\nIdentity, Cloud)" as SRC
+participant "Ingestion &\nProcessing" as ING
+database "Event\nDatabase" as EDB
+participant "Correlation &\nDetection Engine" as COR
+database "Knowledge\nGraph" as KG
+participant "Planner\nAgent" as PL
+box "Specialist AI Agents" #F4F8FC
+participant "Identity / Network /\nEndpoint Agents" as SA
+participant "Threat Intel\nAgent" as TI
+end box
+participant "Triage\nAgent" as TR
+participant "Investigation\nAgent" as INV
+participant "Dashboard &\nXAI Module" as UI
+
+SRC -> ING : send raw logs / events
+activate ING
+ING -> ING : parse, normalize,\nvalidate & enrich (GeoIP, asset, MITRE)
+ING -> EDB : store normalized events
+deactivate ING
+
+COR -> EDB : fetch events (time window)
+activate COR
+COR -> COR : rule-based + ML correlation
+alt threat detected
+  COR -> COR : construct incident (multi-stage)
+  COR -> KG : add entities & relationships\n(user, device, IP, alert, technique)
+  COR -> PL : new incident (incident context)
+  deactivate COR
+  activate PL
+  par parallel analysis
+    PL -> SA : analyse identity, network & host evidence
+    activate SA
+    SA -> KG : query related entities
+    KG --> SA : linked users / devices / IPs
+    SA --> PL : agent findings
+    deactivate SA
+  else
+    PL -> TI : enrich with threat intelligence
+    activate TI
+    TI -> TI : match IOCs, CVEs, ATT&CK techniques
+    TI --> PL : intel findings
+    deactivate TI
+  end
+  PL -> TR : shared incident context + findings
+  activate TR
+  TR --> PL : severity & priority score
+  deactivate TR
+  PL -> INV : investigate prioritized incident
+  activate INV
+  INV -> KG : attack-path analysis
+  KG --> INV : reconstructed attack path
+  INV -> INV : generate evidence-based\nexplanation & recommendations
+  INV --> PL : investigation report
+  deactivate INV
+  PL -> UI : publish incident, attack path,\nexplanation & actions
+  deactivate PL
+  UI -> AN : alert / notification
+  AN -> UI : review incident & evidence
+  UI --> AN : attack path view + XAI reasons
+  AN -> UI : confirm / reject + feedback
+  UI -> KG : update graph & labels (continuous learning)
+else no threat
+  COR --> EDB : mark events as benign
+end
+@enduml

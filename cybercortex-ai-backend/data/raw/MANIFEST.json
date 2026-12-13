@@ -1,0 +1,58 @@
+{
+  "cicids2017": {
+    "kaggle_ref": "dhoogla/cicids2017",
+    "source_url": "https://www.kaggle.com/dsv/4059877",
+    "resolved_url": "https://www.kaggle.com/datasets/dhoogla/cicids2017/versions/3",
+    "version_used": "1 (original CSVs with timestamps and network identifiers; the linked version 3 contains only *-no-metadata.parquet files without them)",
+    "license": "CC-BY-NC-SA-4.0 (as listed on Kaggle)",
+    "citation": "I. Sharafaldin, A. Habibi Lashkari, A. A. Ghorbani, \"Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization,\" Proc. ICISSP 2018. Dataset published by the Canadian Institute for Cybersecurity, University of New Brunswick.",
+    "files": {
+      "Benign-Monday-WorkingHours.pcap_ISCX.csv": {
+        "sha256": "c4bb50ea21e13d2db4a01a0b62346e1b1521e4f30273ff632fc64ecb10c08e02",
+        "bytes": 231308128
+      },
+      "Botnet-Friday-WorkingHours-Morning.pcap_ISCX.csv": {
+        "sha256": "c9f5db6b9af2f3b4a4367faf4a3e3ca12c09fc2a856c0101a5aac19c5677ea1e",
+        "bytes": 74602199
+      },
+      "Bruteforce-Tuesday-WorkingHours.pcap_ISCX.csv": {
+        "sha256": "df84d8ef67cf71cd967fe65e0ec8fbb6171a6abd4926febcb8ec9837bfbb84a1",
+        "bytes": 172851915
+      },
+      "DDoS-Friday-WorkingHours-Afternoon.pcap_ISCX.csv": {
+        "sha256": "f5ff6ee13f455c8c58d840676479f324b80a0da8ae73e16a04b9ed0157352dec",
+        "bytes": 95344313
+      },
+      "DoS-Wednesday-WorkingHours.pcap_ISCX.csv": {
+        "sha256": "e98d5d7b4c1992836fefd4f73e4b7c4c2f17290a06d7d7efcabc7d4cf9b95b74",
+        "bytes": 282766421
+      },
+      "Infiltration-Thursday-WorkingHours-Afternoon.pcap_ISCX.csv": {
+        "sha256": "c6d6db78862e59ee194d435a4d72c3b5cba86040fe47e7a57a6f19d600937d11",
+        "bytes": 107539302
+      },
+      "Portscan-Friday-WorkingHours-Afternoon.pcap_ISCX.csv": {
+        "sha256": "99b455f41cf011cafb1b694ba1f77f0576ad565643898e0e61ab6f3fd72bbbd3",
+        "bytes": 100714330
+      },
+      "WebAttacks-Thursday-WorkingHours-Morning.pcap_ISCX.csv": {
+        "sha256": "3e0b92e5806a0c21a3d45469b0293d338d0f67b86869209d04a5ca30d0e950a7",
+        "bytes": 66512652
+      }
+    }
+  },
+  "mscad": {
+    "kaggle_ref": "drjamailalsawwa/mscad",
+    "source_url": "https://www.kaggle.com/dsv/3830715",
+    "resolved_url": "https://www.kaggle.com/datasets/drjamailalsawwa/mscad/versions/4",
+    "version_used": "4 (MSCAD.csv only; the PCAP captures were not downloaded)",
+    "license": "unknown (Kaggle lists the licence as 'unknown'; confirm terms with the dataset authors before redistribution)",
+    "citation": "Kaggle dataset 'Multi-Step Cyber-Attack Dataset (MSCAD)', owner drjamailalsawwa, version 4. Use the authors' preferred citation from the dataset page.",
+    "files": {
+      "MSCAD.csv": {
+        "sha256": "cb42b88d85f0a1b136198829ab15eb39ee319338fcee4f668caa774113bcd6cc",
+        "bytes": 32581642
+      }
+    }
+  }
+}

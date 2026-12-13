@@ -1,0 +1,2 @@
+[console_scripts]
+cybercortex = app.cli:main

@@ -1,0 +1,190 @@
+@startuml
+!include style.iuml
+title CyberCortex AI – Class Diagram
+hide empty members
+skinparam nodesep 40
+skinparam ranksep 60
+
+class LogSource {
+  - sourceId : String
+  - sourceType : SourceType
+  - name : String
+  + collectLogs() : List<RawEvent>
+}
+class RawEvent {
+  - rawId : String
+  - receivedAt : DateTime
+  - payload : String
+}
+class SecurityEvent {
+  - eventId : String
+  - timestamp : DateTime
+  - eventType : String
+  - srcIp : String
+  - dstIp : String
+  - userId : String
+  - hostId : String
+  - severity : int
+  + enrich() : void
+}
+class IngestionPipeline {
+  + parse(raw : RawEvent) : SecurityEvent
+  + normalize(e : SecurityEvent) : SecurityEvent
+  + validate(e : SecurityEvent) : boolean
+  + enrich(e : SecurityEvent) : SecurityEvent
+  + aggregate(window : int) : List<SecurityEvent>
+}
+class CorrelationEngine {
+  - rules : List<CorrelationRule>
+  - mlModel : DetectionModel
+  + correlate(events : List<SecurityEvent>) : List<Alert>
+  + buildIncident(alerts : List<Alert>) : Incident
+}
+class CorrelationRule {
+  - ruleId : String
+  - condition : String
+  - timeWindow : int
+}
+class Alert {
+  - alertId : String
+  - name : String
+  - confidence : float
+  - createdAt : DateTime
+}
+class Incident {
+  - incidentId : String
+  - title : String
+  - severity : Severity
+  - status : IncidentStatus
+  - riskScore : float
+  + updateStatus(s : IncidentStatus) : void
+}
+class IncidentContext {
+  - findings : Map<String, Finding>
+  + addFinding(f : Finding) : void
+  + getSummary() : String
+}
+class Finding {
+  - agentName : String
+  - description : String
+  - confidence : float
+  - evidence : List<String>
+}
+class KnowledgeGraph {
+  + addEntity(e : Entity) : void
+  + addRelation(a : Entity, b : Entity, type : String) : void
+  + query(cypher : String) : List<Entity>
+  + findAttackPath(i : Incident) : AttackPath
+}
+abstract class Entity {
+  - entityId : String
+  - label : String
+}
+class User
+class Device
+class IPAddress
+class Asset
+class MitreTechnique {
+  - techniqueId : String
+  - tactic : String
+}
+class AttackPath {
+  - steps : List<Entity>
+  - likelihood : float
+  + visualize() : Graph
+}
+abstract class Agent {
+  - agentId : String
+  - name : String
+  + analyze(ctx : IncidentContext) : Finding
+}
+class PlannerAgent {
+  + plan(i : Incident) : List<Agent>
+  + dispatch(ctx : IncidentContext) : void
+}
+class IdentityAgent
+class NetworkAgent
+class EndpointAgent
+class ThreatIntelAgent
+class TriageAgent {
+  + prioritize(ctx : IncidentContext) : Severity
+}
+class InvestigationAgent {
+  + investigate(ctx : IncidentContext) : Explanation
+}
+class Explanation {
+  - reasons : List<String>
+  - evidence : List<String>
+  - recommendations : List<String>
+  + generateReport() : Report
+}
+class Report {
+  - reportId : String
+  - format : String
+  + export() : File
+}
+class Analyst {
+  - analystId : String
+  - name : String
+  - role : String
+  + reviewIncident(i : Incident) : void
+  + giveFeedback(f : Feedback) : void
+}
+class Feedback {
+  - verdict : String
+  - comments : String
+}
+enum Severity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+enum IncidentStatus {
+  NEW
+  INVESTIGATING
+  CONFIRMED
+  FALSE_POSITIVE
+  RESOLVED
+}
+
+LogSource "1" --> "*" RawEvent : produces
+IngestionPipeline ..> RawEvent : processes
+IngestionPipeline ..> SecurityEvent : creates
+CorrelationEngine "1" o-- "*" CorrelationRule
+CorrelationEngine ..> SecurityEvent : correlates
+CorrelationEngine ..> Alert : raises
+Alert "*" --> "1..*" SecurityEvent : based on
+Incident "1" o-- "1..*" Alert
+Incident "1" *-- "1" IncidentContext
+IncidentContext "1" *-- "*" Finding
+Incident --> Severity
+Incident --> IncidentStatus
+Incident "1" --> "0..1" AttackPath
+Incident "1" --> "0..1" Explanation
+Explanation ..> Report : generates
+
+KnowledgeGraph "1" o-- "*" Entity
+Entity <|-- User
+Entity <|-- Device
+Entity <|-- IPAddress
+Entity <|-- Asset
+Entity <|-- MitreTechnique
+AttackPath "1" o-- "*" Entity
+KnowledgeGraph ..> AttackPath : builds
+
+Agent <|-- PlannerAgent
+Agent <|-- IdentityAgent
+Agent <|-- NetworkAgent
+Agent <|-- EndpointAgent
+Agent <|-- ThreatIntelAgent
+Agent <|-- TriageAgent
+Agent <|-- InvestigationAgent
+PlannerAgent "1" o-- "*" Agent : coordinates
+Agent ..> IncidentContext : reads/writes
+InvestigationAgent ..> Explanation : creates
+
+Analyst "1" --> "*" Incident : reviews
+Analyst "1" --> "*" Feedback : gives
+Feedback "*" --> "1" Incident
+@enduml

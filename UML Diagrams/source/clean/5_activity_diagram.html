@@ -1,0 +1,123 @@
+<!doctype html><html><head><meta charset="utf-8"><title>5_activity_diagram</title><style>html,body{margin:0;background:#fff}svg{display:block}</style></head><body><svg xmlns="http://www.w3.org/2000/svg" width="1500" height="890" viewBox="0 0 1500 890" font-family="Arial, Helvetica, sans-serif"><defs>
+<marker id="open" viewBox="0 0 14 12" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L13,6 L1,11" fill="none" stroke="#2B3440" stroke-width="1.5"/></marker>
+<marker id="filled" viewBox="0 0 14 12" refX="14" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L14,6 L0,12 z" fill="#2B3440"/></marker>
+<marker id="hollow" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L17,9 L1,17 z" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/></marker>
+<marker id="diamond" viewBox="0 0 20 14" refX="19" refY="7" markerWidth="20" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,7 L10,1 L19,7 L10,13 z" fill="#2B3440" stroke="#2B3440" stroke-width="1.2"/></marker>
+<marker id="odiamond" viewBox="0 0 20 14" refX="19" refY="7" markerWidth="20" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,7 L10,1 L19,7 L10,13 z" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/></marker>
+</defs><rect width="1500" height="890" fill="#fff"/><text x="750.0" y="44.0" font-size="26" text-anchor="middle" fill="#1E3A5F" font-weight="bold" font-style="normal" dominant-baseline="middle">CyberCortex AI – Activity Diagram (Threat Detection &amp; Investigation)</text>
+<rect x="30" y="70" width="1440" height="230" rx="0" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="30" y="70" width="46" height="230" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="53" y="185.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="normal" dominant-baseline="middle" transform="rotate(-90 53 185.0)">Data Pipeline</text>
+<rect x="30" y="300" width="1440" height="290" rx="0" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="30" y="300" width="46" height="290" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="53" y="445.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="normal" dominant-baseline="middle" transform="rotate(-90 53 445.0)">Multi-Agent AI</text>
+<rect x="30" y="590" width="1440" height="270" rx="0" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="30" y="590" width="46" height="270" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="53" y="725.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="normal" dominant-baseline="middle" transform="rotate(-90 53 725.0)">SOC Analyst</text>
+<circle cx="115" cy="185" r="11" fill="#2B3440" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="165.0" y="159.0" width="170" height="52" rx="16" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<text x="250" y="176.3" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">Collect security</text>
+<text x="250" y="193.7" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">logs</text>
+<rect x="370.0" y="159.0" width="160" height="52" rx="16" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<text x="450" y="176.3" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">Parse &amp;</text>
+<text x="450" y="193.7" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">normalize</text>
+<polygon points="610,163 632,185 610,207 588,185" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4" stroke-linejoin="round"/>
+<rect x="535.0" y="85.0" width="150" height="40" rx="16" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<text x="610" y="105.0" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">Discard event</text>
+<circle cx="730" cy="105" r="12" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<path d="M722,97 L738,113" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<path d="M722,113 L738,97" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="700.0" y="159.0" width="180" height="52" rx="16" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<text x="790" y="176.3" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">Enrich &amp; store</text>
+<text x="790" y="193.7" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">events</text>
+<rect x="915.0" y="159.0" width="170" height="52" rx="16" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1000" y="176.3" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">Correlate events</text>
+<text x="1000" y="193.7" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">(rules + ML)</text>
+<polygon points="1160,163 1182,185 1160,207 1138,185" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4" stroke-linejoin="round"/>
+<rect x="1085.0" y="85.0" width="150" height="40" rx="16" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1160" y="105.0" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">Mark as benign</text>
+<circle cx="1280" cy="105" r="12" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<path d="M1272,97 L1288,113" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<path d="M1272,113 L1288,97" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="1275.0" y="159.0" width="170" height="52" rx="16" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1360" y="176.3" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">Construct</text>
+<text x="1360" y="193.7" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">incident</text>
+<path d="M126,185 L165.0,185" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<path d="M335.0,185 L370.0,185" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<path d="M530.0,185 L588,185" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<path d="M610,163 L610,125.0" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<text x="618" y="148.0" font-size="12" text-anchor="start" fill="#5B6573" font-weight="normal" font-style="italic" dominant-baseline="middle">[invalid]</text>
+<path d="M685.0,105 L718,105" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<path d="M632,185 L700.0,185" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<text x="656" y="172.0" font-size="12" text-anchor="middle" fill="#5B6573" font-weight="normal" font-style="italic" dominant-baseline="middle">[valid]</text>
+<path d="M880.0,185 L915.0,185" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<path d="M1085.0,185 L1138,185" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<path d="M1160,163 L1160,125.0" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<text x="1168" y="148.0" font-size="12" text-anchor="start" fill="#5B6573" font-weight="normal" font-style="italic" dominant-baseline="middle">[no threat]</text>
+<path d="M1235.0,105 L1268,105" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<path d="M1182,185 L1275.0,185" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<text x="1228" y="172.0" font-size="12" text-anchor="middle" fill="#5B6573" font-weight="normal" font-style="italic" dominant-baseline="middle">[threat]</text>
+<rect x="1270.0" y="417.0" width="180" height="56" rx="16" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1360" y="436.3" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">Planner Agent</text>
+<text x="1360" y="453.7" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">creates plan</text>
+<path d="M1360,211.0 L1360,417.0" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<rect x="1176" y="335" width="8" height="220" rx="0" fill="#2B3440" stroke="#2B3440" stroke-width="1.4"/>
+<path d="M1270.0,445 L1184,445" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<rect x="905.0" y="334.0" width="210" height="42" rx="16" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1010" y="355.0" font-size="13" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">Identity Agent analysis</text>
+<path d="M1176,355 L1115.0,355" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<path d="M905.0,355 L844,355" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<rect x="905.0" y="394.0" width="210" height="42" rx="16" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1010" y="415.0" font-size="13" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">Network Agent analysis</text>
+<path d="M1176,415 L1115.0,415" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<path d="M905.0,415 L844,415" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<rect x="905.0" y="454.0" width="210" height="42" rx="16" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1010" y="475.0" font-size="13" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">Endpoint Agent analysis</text>
+<path d="M1176,475 L1115.0,475" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<path d="M905.0,475 L844,475" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<rect x="905.0" y="514.0" width="210" height="42" rx="16" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1010" y="535.0" font-size="13" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">Threat Intel enrichment</text>
+<path d="M1176,535 L1115.0,535" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<path d="M905.0,535 L844,535" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<rect x="836" y="335" width="8" height="220" rx="0" fill="#2B3440" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="605.0" y="417.0" width="170" height="56" rx="16" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<text x="690" y="436.3" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">Triage: assign</text>
+<text x="690" y="453.7" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">severity</text>
+<rect x="375.0" y="417.0" width="190" height="56" rx="16" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<text x="470" y="436.3" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">Investigate &amp;</text>
+<text x="470" y="453.7" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">analyse attack path</text>
+<rect x="140.0" y="417.0" width="200" height="56" rx="16" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<text x="240" y="436.3" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">Generate explanation</text>
+<text x="240" y="453.7" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">&amp; recommendations</text>
+<path d="M836,445 L775.0,445" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<path d="M605.0,445 L565.0,445" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<path d="M375.0,445 L340.0,445" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<rect x="145.0" y="697.0" width="190" height="56" rx="16" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<text x="240" y="716.3" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">Review incident</text>
+<text x="240" y="733.7" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">on dashboard</text>
+<path d="M240,473.0 L240,697.0" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<polygon points="430,703 452,725 430,747 408,725" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M335.0,725 L408,725" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<rect x="525.0" y="639.0" width="190" height="52" rx="16" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<text x="620" y="656.3" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">Respond &amp; export</text>
+<text x="620" y="673.7" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">report</text>
+<rect x="525.0" y="759.0" width="190" height="52" rx="16" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<text x="620" y="776.3" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">Mark as false</text>
+<text x="620" y="793.7" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">positive</text>
+<path d="M430,703 L430,665 L525.0,665" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<text x="422" y="684.0" font-size="12" text-anchor="end" fill="#5B6573" font-weight="normal" font-style="italic" dominant-baseline="middle">[true positive]</text>
+<path d="M430,747 L430,785 L525.0,785" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<text x="422" y="766.0" font-size="12" text-anchor="end" fill="#5B6573" font-weight="normal" font-style="italic" dominant-baseline="middle">[false positive]</text>
+<polygon points="800,703 822,725 800,747 778,725" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M715.0,665 L800,665 L800,703" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<path d="M715.0,785 L800,785 L800,747" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<rect x="895.0" y="699.0" width="170" height="52" rx="16" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<text x="980" y="725.0" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">Submit feedback</text>
+<rect x="1100.0" y="697.0" width="220" height="56" rx="16" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1210" y="716.3" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">Retrain models &amp;</text>
+<text x="1210" y="733.7" font-size="14" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">update knowledge graph</text>
+<path d="M822,725 L895.0,725" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<path d="M1065.0,725 L1100.0,725" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<circle cx="1390" cy="725" r="13" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<circle cx="1390" cy="725" r="8" fill="#2B3440" stroke="#2B3440" stroke-width="1.4"/>
+<path d="M1320.0,725 L1377,725" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/></svg></body></html>

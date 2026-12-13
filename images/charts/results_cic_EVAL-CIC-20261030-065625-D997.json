@@ -1,0 +1,1129 @@
+{
+  "run_id": "EVAL-CIC-20261030-065625-D997",
+  "kind": "cicids2017",
+  "dataset": {
+    "name": "CIC-IDS2017 (original CICFlowMeter flows)",
+    "source_url": "https://www.kaggle.com/dsv/4059877",
+    "kaggle_ref": "dhoogla/cicids2017",
+    "version_used": "1 (original CSVs with timestamps and network identifiers; the linked version 3 contains only *-no-metadata.parquet files without them)",
+    "license": "CC-BY-NC-SA-4.0 (as listed on Kaggle)",
+    "citation": "I. Sharafaldin, A. Habibi Lashkari, A. A. Ghorbani, \"Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization,\" Proc. ICISSP 2018. Dataset published by the Canadian Institute for Cybersecurity, University of New Brunswick."
+  },
+  "files_sha256": {
+    "Benign-Monday-WorkingHours.pcap_ISCX.csv": "c4bb50ea21e13d2db4a01a0b62346e1b1521e4f30273ff632fc64ecb10c08e02",
+    "Bruteforce-Tuesday-WorkingHours.pcap_ISCX.csv": "df84d8ef67cf71cd967fe65e0ec8fbb6171a6abd4926febcb8ec9837bfbb84a1",
+    "DoS-Wednesday-WorkingHours.pcap_ISCX.csv": "e98d5d7b4c1992836fefd4f73e4b7c4c2f17290a06d7d7efcabc7d4cf9b95b74",
+    "WebAttacks-Thursday-WorkingHours-Morning.pcap_ISCX.csv": "3e0b92e5806a0c21a3d45469b0293d338d0f67b86869209d04a5ca30d0e950a7",
+    "Infiltration-Thursday-WorkingHours-Afternoon.pcap_ISCX.csv": "c6d6db78862e59ee194d435a4d72c3b5cba86040fe47e7a57a6f19d600937d11",
+    "Botnet-Friday-WorkingHours-Morning.pcap_ISCX.csv": "c9f5db6b9af2f3b4a4367faf4a3e3ca12c09fc2a856c0101a5aac19c5677ea1e",
+    "Portscan-Friday-WorkingHours-Afternoon.pcap_ISCX.csv": "99b455f41cf011cafb1b694ba1f77f0576ad565643898e0e61ab6f3fd72bbbd3",
+    "DDoS-Friday-WorkingHours-Afternoon.pcap_ISCX.csv": "f5ff6ee13f455c8c58d840676479f324b80a0da8ae73e16a04b9ed0157352dec"
+  },
+  "max_rows_per_file": null,
+  "split": "chronological: Monday (benign) for calibration only; Tuesday\u2013Friday evaluated",
+  "calibration": {
+    "chosen_min_flows": 800,
+    "budget": 10,
+    "candidates": [
+      {
+        "min_flows": 50,
+        "false_alerts_on_benign_day": 537
+      },
+      {
+        "min_flows": 100,
+        "false_alerts_on_benign_day": 292
+      },
+      {
+        "min_flows": 200,
+        "false_alerts_on_benign_day": 145
+      },
+      {
+        "min_flows": 400,
+        "false_alerts_on_benign_day": 34
+      },
+      {
+        "min_flows": 800,
+        "false_alerts_on_benign_day": 10
+      }
+    ]
+  },
+  "config": {
+    "generator": "cc-synth-1.0",
+    "detection_rules": "cc-rules-1.0",
+    "correlation_rules": "cc-correlation-1.0",
+    "attack_mapping": "cc-attack-map-1.0",
+    "hypothesis_model": "cc-hypothesis-1.0",
+    "intel_feed": "demo-1.0",
+    "thresholds_tuned_on": "development seeds 101, 102, 103 only (held-out seeds 201-205 are never used for tuning)"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "cpu": "Apple M5",
+    "cpu_count": 10,
+    "memory_bytes": 17179869184,
+    "packages": {
+      "fastapi": "0.162.0",
+      "pydantic": "2.14.1",
+      "sqlalchemy": "2.1.6",
+      "pandas": "3.1.0",
+      "numpy": "2.5.4",
+      "scikit-learn": "1.9.1"
+    },
+    "timestamp_utc": "2026-10-30T07:12:34.092869+00:00"
+  },
+  "duration_s": 968.5,
+  "days": [
+    {
+      "file": "Bruteforce-Tuesday-WorkingHours.pcap_ISCX.csv",
+      "load": {
+        "ok": 445905,
+        "duplicate": 4
+      },
+      "load_seconds": 14.0,
+      "flows": 445905,
+      "label_counts": {
+        "BENIGN": 432070,
+        "FTP-Patator": 7938,
+        "SSH-Patator": 5897
+      },
+      "episodes": 2,
+      "pm_adjusted_flows": 220763,
+      "modes": {
+        "rules": {
+          "alerts": 368,
+          "predicted_incidents": 368,
+          "alerts_by_rule": {
+            "NET-PORT-SCAN": 361,
+            "NET-SERVICE-BURST": 7
+          },
+          "flow": {
+            "precision": 0.0153,
+            "recall": 0.4262,
+            "fpr": 0.880663,
+            "flagged": 386405
+          },
+          "episode_incident": {
+            "tp": 1,
+            "fp": 367,
+            "fn": 1,
+            "precision": 0.0027,
+            "recall": 0.5,
+            "f1": 0.0054
+          },
+          "per_class": {
+            "FTP-Patator": {
+              "flows": 7938,
+              "flow_recall": 0.0,
+              "episodes": 1,
+              "episodes_detected": 0
+            },
+            "SSH-Patator": {
+              "flows": 5897,
+              "flow_recall": 1.0,
+              "episodes": 1,
+              "episodes_detected": 1
+            }
+          },
+          "alert_reduction": 0.0,
+          "seconds": 11.47
+        },
+        "correlation": {
+          "alerts": 368,
+          "predicted_incidents": 231,
+          "alerts_by_rule": {
+            "NET-PORT-SCAN": 361,
+            "NET-SERVICE-BURST": 7
+          },
+          "flow": {
+            "precision": 0.0153,
+            "recall": 0.4262,
+            "fpr": 0.880663,
+            "flagged": 386405
+          },
+          "episode_incident": {
+            "tp": 1,
+            "fp": 230,
+            "fn": 1,
+            "precision": 0.0043,
+            "recall": 0.5,
+            "f1": 0.0086
+          },
+          "per_class": {
+            "FTP-Patator": {
+              "flows": 7938,
+              "flow_recall": 0.0,
+              "episodes": 1,
+              "episodes_detected": 0
+            },
+            "SSH-Patator": {
+              "flows": 5897,
+              "flow_recall": 1.0,
+              "episodes": 1,
+              "episodes_detected": 1
+            }
+          },
+          "alert_reduction": 0.3723,
+          "seconds": 93.85
+        },
+        "full": {
+          "alerts": 368,
+          "predicted_incidents": 231,
+          "alerts_by_rule": {
+            "NET-PORT-SCAN": 361,
+            "NET-SERVICE-BURST": 7
+          },
+          "flow": {
+            "precision": 0.0156,
+            "recall": 0.4407,
+            "fpr": 0.890664,
+            "flagged": 390926
+          },
+          "episode_incident": {
+            "tp": 1,
+            "fp": 230,
+            "fn": 1,
+            "precision": 0.0043,
+            "recall": 0.5,
+            "f1": 0.0086
+          },
+          "per_class": {
+            "FTP-Patator": {
+              "flows": 7938,
+              "flow_recall": 0.0252,
+              "episodes": 1,
+              "episodes_detected": 1
+            },
+            "SSH-Patator": {
+              "flows": 5897,
+              "flow_recall": 1.0,
+              "episodes": 1,
+              "episodes_detected": 1
+            }
+          },
+          "alert_reduction": 0.3723,
+          "seconds": 113.22
+        }
+      }
+    },
+    {
+      "file": "DoS-Wednesday-WorkingHours.pcap_ISCX.csv",
+      "load": {
+        "ok": 692686,
+        "duplicate": 17
+      },
+      "load_seconds": 21.7,
+      "flows": 692686,
+      "label_counts": {
+        "BENIGN": 440015,
+        "DoS slowloris": 5796,
+        "DoS Slowhttptest": 5499,
+        "DoS Hulk": 231072,
+        "DoS GoldenEye": 10293,
+        "Heartbleed": 11
+      },
+      "episodes": 7,
+      "pm_adjusted_flows": 227322,
+      "modes": {
+        "rules": {
+          "alerts": 254,
+          "predicted_incidents": 254,
+          "alerts_by_rule": {
+            "NET-PORT-SCAN": 239,
+            "NET-SERVICE-BURST": 15
+          },
+          "flow": {
+            "precision": 0.3935,
+            "recall": 1.0,
+            "fpr": 0.885236,
+            "flagged": 642187
+          },
+          "episode_incident": {
+            "tp": 5,
+            "fp": 249,
+            "fn": 2,
+            "precision": 0.0197,
+            "recall": 0.7143,
+            "f1": 0.0383
+          },
+          "per_class": {
+            "DoS slowloris": {
+              "flows": 5796,
+              "flow_recall": 0.9998,
+              "episodes": 3,
+              "episodes_detected": 2
+            },
+            "DoS Slowhttptest": {
+              "flows": 5499,
+              "flow_recall": 1.0,
+              "episodes": 1,
+              "episodes_detected": 1
+            },
+            "DoS Hulk": {
+              "flows": 231072,
+              "flow_recall": 1.0,
+              "episodes": 1,
+              "episodes_detected": 1
+            },
+            "DoS GoldenEye": {
+              "flows": 10293,
+              "flow_recall": 1.0,
+              "episodes": 1,
+              "episodes_detected": 1
+            },
+            "Heartbleed": {
+              "flows": 11,
+              "flow_recall": 1.0,
+              "episodes": 1,
+              "episodes_detected": 1
+            }
+          },
+          "alert_reduction": 0.0,
+          "seconds": 16.6
+        },
+        "correlation": {
+          "alerts": 254,
+          "predicted_incidents": 65,
+          "alerts_by_rule": {
+            "NET-PORT-SCAN": 239,
+            "NET-SERVICE-BURST": 15
+          },
+          "flow": {
+            "precision": 0.3935,
+            "recall": 1.0,
+            "fpr": 0.885236,
+            "flagged": 642187
+          },
+          "episode_incident": {
+            "tp": 3,
+            "fp": 62,
+            "fn": 4,
+            "precision": 0.0462,
+            "recall": 0.4286,
+            "f1": 0.0833
+          },
+          "per_class": {
+            "DoS slowloris": {
+              "flows": 5796,
+              "flow_recall": 0.9998,
+              "episodes": 3,
+              "episodes_detected": 2
+            },
+            "DoS Slowhttptest": {
+              "flows": 5499,
+              "flow_recall": 1.0,
+              "episodes": 1,
+              "episodes_detected": 1
+            },
+            "DoS Hulk": {
+              "flows": 231072,
+              "flow_recall": 1.0,
+              "episodes": 1,
+              "episodes_detected": 1
+            },
+            "DoS GoldenEye": {
+              "flows": 10293,
+              "flow_recall": 1.0,
+              "episodes": 1,
+              "episodes_detected": 1
+            },
+            "Heartbleed": {
+              "flows": 11,
+              "flow_recall": 1.0,
+              "episodes": 1,
+              "episodes_detected": 1
+            }
+          },
+          "alert_reduction": 0.7441,
+          "seconds": 178.32
+        },
+        "full": {
+          "alerts": 254,
+          "predicted_incidents": 65,
+          "alerts_by_rule": {
+            "NET-PORT-SCAN": 239,
+            "NET-SERVICE-BURST": 15
+          },
+          "flow": {
+            "precision": 0.3906,
+            "recall": 1.0,
+            "fpr": 0.89589,
+            "flagged": 646876
+          },
+          "episode_incident": {
+            "tp": 4,
+            "fp": 61,
+            "fn": 3,
+            "precision": 0.0615,
+            "recall": 0.5714,
+            "f1": 0.1111
+          },
+          "per_class": {
+            "DoS slowloris": {
+              "flows": 5796,
+              "flow_recall": 1.0,
+              "episodes": 3,
+              "episodes_detected": 3
+            },
+            "DoS Slowhttptest": {
+              "flows": 5499,
+              "flow_recall": 1.0,
+              "episodes": 1,
+              "episodes_detected": 1
+            },
+            "DoS Hulk": {
+              "flows": 231072,
+              "flow_recall": 1.0,
+              "episodes": 1,
+              "episodes_detected": 1
+            },
+            "DoS GoldenEye": {
+              "flows": 10293,
+              "flow_recall": 1.0,
+              "episodes": 1,
+              "episodes_detected": 1
+            },
+            "Heartbleed": {
+              "flows": 11,
+              "flow_recall": 1.0,
+              "episodes": 1,
+              "episodes_detected": 1
+            }
+          },
+          "alert_reduction": 0.7441,
+          "seconds": 191.86
+        }
+      }
+    },
+    {
+      "file": "WebAttacks-Thursday-WorkingHours-Morning.pcap_ISCX.csv",
+      "load": {
+        "ok": 170365,
+        "duplicate": 1
+      },
+      "load_seconds": 5.1,
+      "flows": 170365,
+      "label_counts": {
+        "BENIGN": 168185,
+        "Web Attack - Brute Force": 1507,
+        "Web Attack - XSS": 652,
+        "Web Attack - Sql Injection": 21
+      },
+      "episodes": 3,
+      "pm_adjusted_flows": 0,
+      "modes": {
+        "rules": {
+          "alerts": 94,
+          "predicted_incidents": 94,
+          "alerts_by_rule": {
+            "NET-PORT-SCAN": 94
+          },
+          "flow": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "fpr": 0.880423,
+            "flagged": 148074
+          },
+          "episode_incident": {
+            "tp": 0,
+            "fp": 94,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "per_class": {
+            "Web Attack - Brute Force": {
+              "flows": 1507,
+              "flow_recall": 0.0,
+              "episodes": 1,
+              "episodes_detected": 0
+            },
+            "Web Attack - XSS": {
+              "flows": 652,
+              "flow_recall": 0.0,
+              "episodes": 1,
+              "episodes_detected": 0
+            },
+            "Web Attack - Sql Injection": {
+              "flows": 21,
+              "flow_recall": 0.0,
+              "episodes": 1,
+              "episodes_detected": 0
+            }
+          },
+          "alert_reduction": 0.0,
+          "seconds": 2.73
+        },
+        "correlation": {
+          "alerts": 94,
+          "predicted_incidents": 19,
+          "alerts_by_rule": {
+            "NET-PORT-SCAN": 94
+          },
+          "flow": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "fpr": 0.880423,
+            "flagged": 148074
+          },
+          "episode_incident": {
+            "tp": 0,
+            "fp": 19,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "per_class": {
+            "Web Attack - Brute Force": {
+              "flows": 1507,
+              "flow_recall": 0.0,
+              "episodes": 1,
+              "episodes_detected": 0
+            },
+            "Web Attack - XSS": {
+              "flows": 652,
+              "flow_recall": 0.0,
+              "episodes": 1,
+              "episodes_detected": 0
+            },
+            "Web Attack - Sql Injection": {
+              "flows": 21,
+              "flow_recall": 0.0,
+              "episodes": 1,
+              "episodes_detected": 0
+            }
+          },
+          "alert_reduction": 0.7979,
+          "seconds": 18.56
+        },
+        "full": {
+          "alerts": 94,
+          "predicted_incidents": 19,
+          "alerts_by_rule": {
+            "NET-PORT-SCAN": 94
+          },
+          "flow": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "fpr": 0.88675,
+            "flagged": 149138
+          },
+          "episode_incident": {
+            "tp": 0,
+            "fp": 19,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "per_class": {
+            "Web Attack - Brute Force": {
+              "flows": 1507,
+              "flow_recall": 0.0,
+              "episodes": 1,
+              "episodes_detected": 0
+            },
+            "Web Attack - XSS": {
+              "flows": 652,
+              "flow_recall": 0.0,
+              "episodes": 1,
+              "episodes_detected": 0
+            },
+            "Web Attack - Sql Injection": {
+              "flows": 21,
+              "flow_recall": 0.0,
+              "episodes": 1,
+              "episodes_detected": 0
+            }
+          },
+          "alert_reduction": 0.7979,
+          "seconds": 20.79
+        }
+      }
+    },
+    {
+      "file": "Infiltration-Thursday-WorkingHours-Afternoon.pcap_ISCX.csv",
+      "load": {
+        "ok": 288460,
+        "duplicate": 142
+      },
+      "load_seconds": 9.2,
+      "flows": 288460,
+      "label_counts": {
+        "BENIGN": 288424,
+        "Infiltration": 36
+      },
+      "episodes": 2,
+      "pm_adjusted_flows": 288460,
+      "modes": {
+        "rules": {
+          "alerts": 141,
+          "predicted_incidents": 141,
+          "alerts_by_rule": {
+            "NET-PORT-SCAN": 139,
+            "NET-SMB-FANOUT": 1,
+            "NET-SERVICE-BURST": 1
+          },
+          "flow": {
+            "precision": 0.0001,
+            "recall": 1.0,
+            "fpr": 0.908818,
+            "flagged": 262161
+          },
+          "episode_incident": {
+            "tp": 1,
+            "fp": 140,
+            "fn": 1,
+            "precision": 0.0071,
+            "recall": 0.5,
+            "f1": 0.014
+          },
+          "per_class": {
+            "Infiltration": {
+              "flows": 36,
+              "flow_recall": 1.0,
+              "episodes": 2,
+              "episodes_detected": 2
+            }
+          },
+          "alert_reduction": 0.0,
+          "seconds": 8.36
+        },
+        "correlation": {
+          "alerts": 141,
+          "predicted_incidents": 87,
+          "alerts_by_rule": {
+            "NET-PORT-SCAN": 139,
+            "NET-SMB-FANOUT": 1,
+            "NET-SERVICE-BURST": 1
+          },
+          "flow": {
+            "precision": 0.0001,
+            "recall": 1.0,
+            "fpr": 0.908818,
+            "flagged": 262161
+          },
+          "episode_incident": {
+            "tp": 1,
+            "fp": 86,
+            "fn": 1,
+            "precision": 0.0115,
+            "recall": 0.5,
+            "f1": 0.0225
+          },
+          "per_class": {
+            "Infiltration": {
+              "flows": 36,
+              "flow_recall": 1.0,
+              "episodes": 2,
+              "episodes_detected": 2
+            }
+          },
+          "alert_reduction": 0.383,
+          "seconds": 14.38
+        },
+        "full": {
+          "alerts": 141,
+          "predicted_incidents": 87,
+          "alerts_by_rule": {
+            "NET-PORT-SCAN": 139,
+            "NET-SMB-FANOUT": 1,
+            "NET-SERVICE-BURST": 1
+          },
+          "flow": {
+            "precision": 0.0001,
+            "recall": 1.0,
+            "fpr": 0.913648,
+            "flagged": 263554
+          },
+          "episode_incident": {
+            "tp": 1,
+            "fp": 86,
+            "fn": 1,
+            "precision": 0.0115,
+            "recall": 0.5,
+            "f1": 0.0225
+          },
+          "per_class": {
+            "Infiltration": {
+              "flows": 36,
+              "flow_recall": 1.0,
+              "episodes": 2,
+              "episodes_detected": 2
+            }
+          },
+          "alert_reduction": 0.383,
+          "seconds": 20.35
+        }
+      }
+    },
+    {
+      "file": "Botnet-Friday-WorkingHours-Morning.pcap_ISCX.csv",
+      "load": {
+        "ok": 191031,
+        "duplicate": 2
+      },
+      "load_seconds": 5.8,
+      "flows": 191031,
+      "label_counts": {
+        "BENIGN": 189065,
+        "Bot": 1966
+      },
+      "episodes": 8,
+      "pm_adjusted_flows": 0,
+      "modes": {
+        "rules": {
+          "alerts": 105,
+          "predicted_incidents": 105,
+          "alerts_by_rule": {
+            "NET-PORT-SCAN": 101,
+            "NET-SERVICE-BURST": 4
+          },
+          "flow": {
+            "precision": 0.0116,
+            "recall": 1.0,
+            "fpr": 0.884013,
+            "flagged": 169102
+          },
+          "episode_incident": {
+            "tp": 8,
+            "fp": 97,
+            "fn": 0,
+            "precision": 0.0762,
+            "recall": 1.0,
+            "f1": 0.1416
+          },
+          "per_class": {
+            "Bot": {
+              "flows": 1966,
+              "flow_recall": 1.0,
+              "episodes": 8,
+              "episodes_detected": 8
+            }
+          },
+          "alert_reduction": 0.0,
+          "seconds": 3.6
+        },
+        "correlation": {
+          "alerts": 105,
+          "predicted_incidents": 70,
+          "alerts_by_rule": {
+            "NET-PORT-SCAN": 101,
+            "NET-SERVICE-BURST": 4
+          },
+          "flow": {
+            "precision": 0.0116,
+            "recall": 1.0,
+            "fpr": 0.884013,
+            "flagged": 169102
+          },
+          "episode_incident": {
+            "tp": 2,
+            "fp": 68,
+            "fn": 6,
+            "precision": 0.0286,
+            "recall": 0.25,
+            "f1": 0.0513
+          },
+          "per_class": {
+            "Bot": {
+              "flows": 1966,
+              "flow_recall": 1.0,
+              "episodes": 8,
+              "episodes_detected": 8
+            }
+          },
+          "alert_reduction": 0.3333,
+          "seconds": 21.8
+        },
+        "full": {
+          "alerts": 105,
+          "predicted_incidents": 70,
+          "alerts_by_rule": {
+            "NET-PORT-SCAN": 101,
+            "NET-SERVICE-BURST": 4
+          },
+          "flow": {
+            "precision": 0.0116,
+            "recall": 1.0,
+            "fpr": 0.889382,
+            "flagged": 170117
+          },
+          "episode_incident": {
+            "tp": 3,
+            "fp": 67,
+            "fn": 5,
+            "precision": 0.0429,
+            "recall": 0.375,
+            "f1": 0.0769
+          },
+          "per_class": {
+            "Bot": {
+              "flows": 1966,
+              "flow_recall": 1.0,
+              "episodes": 8,
+              "episodes_detected": 8
+            }
+          },
+          "alert_reduction": 0.3333,
+          "seconds": 26.69
+        }
+      }
+    },
+    {
+      "file": "Portscan-Friday-WorkingHours-Afternoon.pcap_ISCX.csv",
+      "load": {
+        "ok": 286466,
+        "duplicate": 1
+      },
+      "load_seconds": 8.7,
+      "flows": 286466,
+      "label_counts": {
+        "BENIGN": 127536,
+        "PortScan": 158930
+      },
+      "episodes": 4,
+      "pm_adjusted_flows": 286466,
+      "modes": {
+        "rules": {
+          "alerts": 82,
+          "predicted_incidents": 82,
+          "alerts_by_rule": {
+            "NET-PORT-SCAN": 79,
+            "NET-SERVICE-BURST": 3
+          },
+          "flow": {
+            "precision": 0.5867,
+            "recall": 0.9977,
+            "fpr": 0.875698,
+            "flagged": 270241
+          },
+          "episode_incident": {
+            "tp": 1,
+            "fp": 81,
+            "fn": 3,
+            "precision": 0.0122,
+            "recall": 0.25,
+            "f1": 0.0233
+          },
+          "per_class": {
+            "PortScan": {
+              "flows": 158930,
+              "flow_recall": 0.9977,
+              "episodes": 4,
+              "episodes_detected": 1
+            }
+          },
+          "alert_reduction": 0.0,
+          "seconds": 5.12
+        },
+        "correlation": {
+          "alerts": 82,
+          "predicted_incidents": 4,
+          "alerts_by_rule": {
+            "NET-PORT-SCAN": 79,
+            "NET-SERVICE-BURST": 3
+          },
+          "flow": {
+            "precision": 0.5867,
+            "recall": 0.9977,
+            "fpr": 0.875698,
+            "flagged": 270241
+          },
+          "episode_incident": {
+            "tp": 1,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.25,
+            "recall": 0.25,
+            "f1": 0.25
+          },
+          "per_class": {
+            "PortScan": {
+              "flows": 158930,
+              "flow_recall": 0.9977,
+              "episodes": 4,
+              "episodes_detected": 1
+            }
+          },
+          "alert_reduction": 0.9512,
+          "seconds": 40.63
+        },
+        "full": {
+          "alerts": 82,
+          "predicted_incidents": 4,
+          "alerts_by_rule": {
+            "NET-PORT-SCAN": 79,
+            "NET-SERVICE-BURST": 3
+          },
+          "flow": {
+            "precision": 0.5859,
+            "recall": 0.9989,
+            "fpr": 0.879963,
+            "flagged": 270985
+          },
+          "episode_incident": {
+            "tp": 1,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.25,
+            "recall": 0.25,
+            "f1": 0.25
+          },
+          "per_class": {
+            "PortScan": {
+              "flows": 158930,
+              "flow_recall": 0.9989,
+              "episodes": 4,
+              "episodes_detected": 3
+            }
+          },
+          "alert_reduction": 0.9512,
+          "seconds": 38.86
+        }
+      }
+    },
+    {
+      "file": "DDoS-Friday-WorkingHours-Afternoon.pcap_ISCX.csv",
+      "load": {
+        "ok": 225743,
+        "duplicate": 2
+      },
+      "load_seconds": 7.0,
+      "flows": 225743,
+      "label_counts": {
+        "BENIGN": 97716,
+        "DDoS": 128027
+      },
+      "episodes": 2,
+      "pm_adjusted_flows": 225743,
+      "modes": {
+        "rules": {
+          "alerts": 34,
+          "predicted_incidents": 34,
+          "alerts_by_rule": {
+            "NET-PORT-SCAN": 33,
+            "NET-SERVICE-BURST": 1
+          },
+          "flow": {
+            "precision": 0.5881,
+            "recall": 1.0,
+            "fpr": 0.917506,
+            "flagged": 217682
+          },
+          "episode_incident": {
+            "tp": 2,
+            "fp": 32,
+            "fn": 0,
+            "precision": 0.0588,
+            "recall": 1.0,
+            "f1": 0.1111
+          },
+          "per_class": {
+            "DDoS": {
+              "flows": 128027,
+              "flow_recall": 1.0,
+              "episodes": 2,
+              "episodes_detected": 2
+            }
+          },
+          "alert_reduction": 0.0,
+          "seconds": 4.72
+        },
+        "correlation": {
+          "alerts": 34,
+          "predicted_incidents": 2,
+          "alerts_by_rule": {
+            "NET-PORT-SCAN": 33,
+            "NET-SERVICE-BURST": 1
+          },
+          "flow": {
+            "precision": 0.5881,
+            "recall": 1.0,
+            "fpr": 0.917506,
+            "flagged": 217682
+          },
+          "episode_incident": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "per_class": {
+            "DDoS": {
+              "flows": 128027,
+              "flow_recall": 1.0,
+              "episodes": 2,
+              "episodes_detected": 2
+            }
+          },
+          "alert_reduction": 0.9412,
+          "seconds": 12.26
+        },
+        "full": {
+          "alerts": 34,
+          "predicted_incidents": 2,
+          "alerts_by_rule": {
+            "NET-PORT-SCAN": 33,
+            "NET-SERVICE-BURST": 1
+          },
+          "flow": {
+            "precision": 0.5878,
+            "recall": 1.0,
+            "fpr": 0.918877,
+            "flagged": 217816
+          },
+          "episode_incident": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "per_class": {
+            "DDoS": {
+              "flows": 128027,
+              "flow_recall": 1.0,
+              "episodes": 2,
+              "episodes_detected": 2
+            }
+          },
+          "alert_reduction": 0.9412,
+          "seconds": 14.59
+        }
+      }
+    }
+  ],
+  "headline": {
+    "Bruteforce": {
+      "rules": {
+        "flow_recall": 0.4262,
+        "flow_precision": 0.0153,
+        "episode_f1": 0.0054
+      },
+      "correlation": {
+        "flow_recall": 0.4262,
+        "flow_precision": 0.0153,
+        "episode_f1": 0.0086
+      },
+      "full": {
+        "flow_recall": 0.4407,
+        "flow_precision": 0.0156,
+        "episode_f1": 0.0086
+      }
+    },
+    "DoS": {
+      "rules": {
+        "flow_recall": 1.0,
+        "flow_precision": 0.3935,
+        "episode_f1": 0.0383
+      },
+      "correlation": {
+        "flow_recall": 1.0,
+        "flow_precision": 0.3935,
+        "episode_f1": 0.0833
+      },
+      "full": {
+        "flow_recall": 1.0,
+        "flow_precision": 0.3906,
+        "episode_f1": 0.1111
+      }
+    },
+    "WebAttacks": {
+      "rules": {
+        "flow_recall": 0.0,
+        "flow_precision": 0.0,
+        "episode_f1": 0.0
+      },
+      "correlation": {
+        "flow_recall": 0.0,
+        "flow_precision": 0.0,
+        "episode_f1": 0.0
+      },
+      "full": {
+        "flow_recall": 0.0,
+        "flow_precision": 0.0,
+        "episode_f1": 0.0
+      }
+    },
+    "Infiltration": {
+      "rules": {
+        "flow_recall": 1.0,
+        "flow_precision": 0.0001,
+        "episode_f1": 0.014
+      },
+      "correlation": {
+        "flow_recall": 1.0,
+        "flow_precision": 0.0001,
+        "episode_f1": 0.0225
+      },
+      "full": {
+        "flow_recall": 1.0,
+        "flow_precision": 0.0001,
+        "episode_f1": 0.0225
+      }
+    },
+    "Botnet": {
+      "rules": {
+        "flow_recall": 1.0,
+        "flow_precision": 0.0116,
+        "episode_f1": 0.1416
+      },
+      "correlation": {
+        "flow_recall": 1.0,
+        "flow_precision": 0.0116,
+        "episode_f1": 0.0513
+      },
+      "full": {
+        "flow_recall": 1.0,
+        "flow_precision": 0.0116,
+        "episode_f1": 0.0769
+      }
+    },
+    "Portscan": {
+      "rules": {
+        "flow_recall": 0.9977,
+        "flow_precision": 0.5867,
+        "episode_f1": 0.0233
+      },
+      "correlation": {
+        "flow_recall": 0.9977,
+        "flow_precision": 0.5867,
+        "episode_f1": 0.25
+      },
+      "full": {
+        "flow_recall": 0.9989,
+        "flow_precision": 0.5859,
+        "episode_f1": 0.25
+      }
+    },
+    "DDoS": {
+      "rules": {
+        "flow_recall": 1.0,
+        "flow_precision": 0.5881,
+        "episode_f1": 0.1111
+      },
+      "correlation": {
+        "flow_recall": 1.0,
+        "flow_precision": 0.5881,
+        "episode_f1": 1.0
+      },
+      "full": {
+        "flow_recall": 1.0,
+        "flow_precision": 0.5878,
+        "episode_f1": 1.0
+      }
+    }
+  },
+  "notes": [
+    "Network flows only: identity, endpoint, application and database agents have no telemetry here.",
+    "Without an asset inventory there is no benign-context suppression, so C differs from B mainly through agent evidence expansion and graph reasoning.",
+    "Episode = same-label malicious flows from one source with gaps \u2264 10 min; DoS/DDoS days contain very large episodes.",
+    "Results are from these files only and are not comparable with the synthetic incident-level metrics."
+  ]
+}

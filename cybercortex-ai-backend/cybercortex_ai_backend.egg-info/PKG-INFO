@@ -1,0 +1,20 @@
+Metadata-Version: 2.4
+Name: cybercortex-ai-backend
+Version: 1.0.0
+Summary: CyberCortex AI: explainable multi-agent framework for cyber threat correlation and attack-path investigation (backend)
+Requires-Python: >=3.11
+Requires-Dist: fastapi>=0.115
+Requires-Dist: uvicorn>=0.32
+Requires-Dist: pydantic>=2.9
+Requires-Dist: pydantic-settings>=2.6
+Requires-Dist: sqlalchemy>=2.0.36
+Requires-Dist: alembic>=1.14
+Requires-Dist: pandas>=2.2
+Requires-Dist: numpy>=2.0
+Requires-Dist: scikit-learn>=1.5
+Requires-Dist: python-multipart>=0.0.17
+Requires-Dist: httpx>=0.27
+Provides-Extra: neo4j
+Requires-Dist: neo4j>=5.26; extra == "neo4j"
+Provides-Extra: dev
+Requires-Dist: pytest>=8.3; extra == "dev"

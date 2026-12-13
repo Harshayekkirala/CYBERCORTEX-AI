@@ -1,0 +1,193 @@
+<!doctype html><html><head><meta charset="utf-8"><title>2_class_diagram</title><style>html,body{margin:0;background:#fff}svg{display:block}</style></head><body><svg xmlns="http://www.w3.org/2000/svg" width="1820" height="860" viewBox="0 0 1820 860" font-family="Arial, Helvetica, sans-serif"><defs>
+<marker id="open" viewBox="0 0 14 12" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L13,6 L1,11" fill="none" stroke="#2B3440" stroke-width="1.5"/></marker>
+<marker id="filled" viewBox="0 0 14 12" refX="14" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L14,6 L0,12 z" fill="#2B3440"/></marker>
+<marker id="hollow" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L17,9 L1,17 z" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/></marker>
+<marker id="diamond" viewBox="0 0 20 14" refX="19" refY="7" markerWidth="20" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,7 L10,1 L19,7 L10,13 z" fill="#2B3440" stroke="#2B3440" stroke-width="1.2"/></marker>
+<marker id="odiamond" viewBox="0 0 20 14" refX="19" refY="7" markerWidth="20" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,7 L10,1 L19,7 L10,13 z" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/></marker>
+</defs><rect width="1820" height="860" fill="#fff"/><text x="910.0" y="44.0" font-size="26" text-anchor="middle" fill="#1E3A5F" font-weight="bold" font-style="normal" dominant-baseline="middle">CyberCortex AI – Class Diagram</text>
+<rect x="40" y="80" width="230" height="120" rx="0" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="40" y="80" width="230" height="36" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="155.0" y="98.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="normal" dominant-baseline="middle">LogSource</text>
+<path d="M40,116 L270,116" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<text x="50" y="132.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- sourceId : String</text>
+<text x="50" y="152.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- type : String</text>
+<path d="M40,168 L270,168" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<text x="50" y="184.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">+ collectLogs() : List&lt;Event&gt;</text>
+<rect x="340" y="80" width="250" height="200" rx="0" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="340" y="80" width="250" height="36" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="465.0" y="98.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="normal" dominant-baseline="middle">SecurityEvent</text>
+<path d="M340,116 L590,116" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<text x="350" y="132.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- eventId : String</text>
+<text x="350" y="152.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- timestamp : DateTime</text>
+<text x="350" y="172.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- srcIp : String</text>
+<text x="350" y="192.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- userId : String</text>
+<text x="350" y="212.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- eventType : String</text>
+<path d="M340,228 L590,228" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<text x="350" y="244.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">+ normalize() : void</text>
+<text x="350" y="264.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">+ enrich() : void</text>
+<rect x="670" y="80" width="240" height="140" rx="0" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="670" y="80" width="240" height="36" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="790.0" y="98.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="normal" dominant-baseline="middle">Alert</text>
+<path d="M670,116 L910,116" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<text x="680" y="132.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- alertId : String</text>
+<text x="680" y="152.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- severity : int</text>
+<text x="680" y="172.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- confidence : float</text>
+<path d="M670,188 L910,188" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<text x="680" y="204.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">+ escalate() : void</text>
+<rect x="1010" y="80" width="270" height="160" rx="0" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="1010" y="80" width="270" height="36" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1145.0" y="98.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="normal" dominant-baseline="middle">Incident</text>
+<path d="M1010,116 L1280,116" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1020" y="132.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- incidentId : String</text>
+<text x="1020" y="152.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- title : String</text>
+<text x="1020" y="172.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- status : Status</text>
+<text x="1020" y="192.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- riskScore : float</text>
+<path d="M1010,208 L1280,208" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1020" y="224.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">+ updateStatus(s : Status) : void</text>
+<rect x="1380" y="80" width="260" height="140" rx="0" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="1380" y="80" width="260" height="36" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1510.0" y="98.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="normal" dominant-baseline="middle">Analyst</text>
+<path d="M1380,116 L1640,116" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1390" y="132.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- analystId : String</text>
+<text x="1390" y="152.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- name : String</text>
+<path d="M1380,168 L1640,168" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1390" y="184.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">+ reviewIncident(i : Incident)</text>
+<text x="1390" y="204.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">+ giveFeedback() : void</text>
+<rect x="340" y="330" width="250" height="120" rx="0" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="340" y="330" width="250" height="36" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="465.0" y="348.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="normal" dominant-baseline="middle">CorrelationEngine</text>
+<path d="M340,366 L590,366" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<text x="350" y="382.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- rules : List&lt;Rule&gt;</text>
+<path d="M340,398 L590,398" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<text x="350" y="414.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">+ correlate(events) : List&lt;Alert&gt;</text>
+<text x="350" y="434.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">+ buildIncident(alerts) : Incident</text>
+<rect x="670" y="330" width="240" height="120" rx="0" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="670" y="330" width="240" height="36" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="790.0" y="348.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="normal" dominant-baseline="middle">AttackPath</text>
+<path d="M670,366 L910,366" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<text x="680" y="382.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- steps : List&lt;Entity&gt;</text>
+<text x="680" y="402.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- likelihood : float</text>
+<path d="M670,418 L910,418" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<text x="680" y="434.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">+ visualize() : Graph</text>
+<rect x="1010" y="330" width="270" height="120" rx="0" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="1010" y="330" width="270" height="36" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1145.0" y="348.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="normal" dominant-baseline="middle">IncidentContext</text>
+<path d="M1010,366 L1280,366" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1020" y="382.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- findings : List&lt;Finding&gt;</text>
+<path d="M1010,398 L1280,398" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1020" y="414.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">+ addFinding(f : Finding) : void</text>
+<text x="1020" y="434.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">+ getSummary() : String</text>
+<rect x="1380" y="330" width="260" height="120" rx="0" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="1380" y="330" width="260" height="36" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1510.0" y="348.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="normal" dominant-baseline="middle">Explanation</text>
+<path d="M1380,366 L1640,366" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1390" y="382.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- reasons : List&lt;String&gt;</text>
+<text x="1390" y="402.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- recommendations : List&lt;String&gt;</text>
+<path d="M1380,418 L1640,418" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1390" y="434.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">+ generateReport() : Report</text>
+<rect x="40" y="540" width="230" height="100" rx="0" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="40" y="540" width="230" height="36" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="155.0" y="558.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="italic" dominant-baseline="middle">Entity</text>
+<path d="M40,576 L270,576" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<text x="50" y="592.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- entityId : String</text>
+<text x="50" y="612.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- label : String</text>
+<path d="M40,628 L270,628" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="340" y="540" width="250" height="120" rx="0" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="340" y="540" width="250" height="36" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="465.0" y="558.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="normal" dominant-baseline="middle">KnowledgeGraph</text>
+<path d="M340,576 L590,576" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<path d="M340,588 L590,588" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<text x="350" y="604.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">+ addEntity(e : Entity) : void</text>
+<text x="350" y="624.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">+ addRelation(a, b) : void</text>
+<text x="350" y="644.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">+ findAttackPath(i) : AttackPath</text>
+<rect x="1010" y="540" width="270" height="100" rx="0" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="1010" y="540" width="270" height="36" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1145.0" y="558.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="italic" dominant-baseline="middle">Agent</text>
+<path d="M1010,576 L1280,576" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1020" y="592.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">- name : String</text>
+<path d="M1010,608 L1280,608" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1020" y="624.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">+ analyze(ctx) : Finding</text>
+<path d="M270,125 L340,125" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<text x="305.0" y="111.0" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="italic" dominant-baseline="middle">produces</text>
+<text x="280" y="139.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">1</text>
+<text x="332" y="139.0" font-size="13" text-anchor="end" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">*</text>
+<path d="M670,125 L590,125" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<text x="630.0" y="111.0" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="italic" dominant-baseline="middle">based on</text>
+<text x="662" y="139.0" font-size="13" text-anchor="end" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">*</text>
+<text x="598" y="139.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">1..*</text>
+<path d="M910,125 L1010,125" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#odiamond)"/>
+<text x="918" y="139.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">1..*</text>
+<text x="988" y="139.0" font-size="13" text-anchor="end" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">1</text>
+<path d="M1380,125 L1280,125" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<text x="1330.0" y="111.0" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="italic" dominant-baseline="middle">reviews</text>
+<text x="1372" y="139.0" font-size="13" text-anchor="end" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">1</text>
+<text x="1288" y="139.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">*</text>
+<path d="M1145.0,330 L1145.0,240" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#diamond)"/>
+<text x="1153.0" y="318.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">1</text>
+<path d="M1050,240 L1050,285 L790.0,285 L790.0,330" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<text x="920" y="274.0" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="italic" dominant-baseline="middle">has</text>
+<text x="798.0" y="318.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">0..1</text>
+<path d="M1240,240 L1240,285 L1510.0,285 L1510.0,330" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#open)"/>
+<text x="1380" y="274.0" font-size="12" text-anchor="middle" fill="#1F2933" font-weight="normal" font-style="italic" dominant-baseline="middle">explained by</text>
+<text x="1518.0" y="318.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">0..1</text>
+<path d="M465.0,330 L465.0,280" fill="none" stroke="#2B3440" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="475.0" y="305.0" font-size="12" text-anchor="start" fill="#5B6573" font-weight="normal" font-style="normal" dominant-baseline="middle">«use»</text>
+<path d="M590,360 L630,360 L630,190 L670,190" fill="none" stroke="#2B3440" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="622" y="300.0" font-size="12" text-anchor="end" fill="#5B6573" font-weight="normal" font-style="normal" dominant-baseline="middle">«create»</text>
+<path d="M590,575 L790.0,575 L790.0,450" fill="none" stroke="#2B3440" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="798.0" y="520.0" font-size="12" text-anchor="start" fill="#5B6573" font-weight="normal" font-style="normal" dominant-baseline="middle">«create»</text>
+<path d="M1145.0,540 L1145.0,450" fill="none" stroke="#2B3440" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="1155.0" y="495.0" font-size="12" text-anchor="start" fill="#5B6573" font-weight="normal" font-style="normal" dominant-baseline="middle">«use»</text>
+<path d="M1010,615 L590,615" fill="none" stroke="#2B3440" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="800" y="603.0" font-size="12" text-anchor="middle" fill="#5B6573" font-weight="normal" font-style="normal" dominant-baseline="middle">«query»</text>
+<path d="M270,585 L340,585" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#odiamond)"/>
+<text x="278" y="600.0" font-size="13" text-anchor="start" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">*</text>
+<text x="318" y="600.0" font-size="13" text-anchor="end" fill="#1F2933" font-weight="normal" font-style="normal" dominant-baseline="middle">1</text>
+<rect x="40" y="770" width="132" height="36" rx="0" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="40" y="770" width="132" height="36" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="106.0" y="788.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="normal" dominant-baseline="middle">User</text>
+<path d="M106.0,770 L106.0,690" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="185" y="770" width="132" height="36" rx="0" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="185" y="770" width="132" height="36" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="251.0" y="788.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="normal" dominant-baseline="middle">Device</text>
+<path d="M251.0,770 L251.0,690" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="330" y="770" width="132" height="36" rx="0" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="330" y="770" width="132" height="36" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="396.0" y="788.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="normal" dominant-baseline="middle">IPAddress</text>
+<path d="M396.0,770 L396.0,690" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="475" y="770" width="132" height="36" rx="0" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="475" y="770" width="132" height="36" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="541.0" y="788.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="normal" dominant-baseline="middle">MitreTechnique</text>
+<path d="M541.0,770 L541.0,690" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<path d="M106.0,690 L541.0,690" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<path d="M155.0,690 L155.0,640" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#hollow)"/>
+<rect x="640" y="770" width="150" height="36" rx="0" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="640" y="770" width="150" height="36" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="715.0" y="788.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="normal" dominant-baseline="middle">PlannerAgent</text>
+<path d="M715.0,770 L715.0,690" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="800" y="770" width="150" height="36" rx="0" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="800" y="770" width="150" height="36" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="875.0" y="788.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="normal" dominant-baseline="middle">IdentityAgent</text>
+<path d="M875.0,770 L875.0,690" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="960" y="770" width="150" height="36" rx="0" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="960" y="770" width="150" height="36" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1035.0" y="788.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="normal" dominant-baseline="middle">NetworkAgent</text>
+<path d="M1035.0,770 L1035.0,690" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="1120" y="770" width="150" height="36" rx="0" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="1120" y="770" width="150" height="36" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1195.0" y="788.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="normal" dominant-baseline="middle">EndpointAgent</text>
+<path d="M1195.0,770 L1195.0,690" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="1280" y="770" width="150" height="36" rx="0" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="1280" y="770" width="150" height="36" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1355.0" y="788.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="normal" dominant-baseline="middle">ThreatIntelAgent</text>
+<path d="M1355.0,770 L1355.0,690" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="1440" y="770" width="150" height="36" rx="0" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="1440" y="770" width="150" height="36" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1515.0" y="788.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="normal" dominant-baseline="middle">TriageAgent</text>
+<path d="M1515.0,770 L1515.0,690" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="1600" y="770" width="150" height="36" rx="0" fill="#FFFFFF" stroke="#2B3440" stroke-width="1.4"/>
+<rect x="1600" y="770" width="150" height="36" rx="0" fill="#F3F5F8" stroke="#2B3440" stroke-width="1.4"/>
+<text x="1675.0" y="788.0" font-size="15" text-anchor="middle" fill="#1F2933" font-weight="bold" font-style="normal" dominant-baseline="middle">InvestigationAgent</text>
+<path d="M1675.0,770 L1675.0,690" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<path d="M715.0,690 L1675.0,690" fill="none" stroke="#2B3440" stroke-width="1.4"/>
+<path d="M1145.0,690 L1145.0,640" fill="none" stroke="#2B3440" stroke-width="1.4" marker-end="url(#hollow)"/></svg></body></html>

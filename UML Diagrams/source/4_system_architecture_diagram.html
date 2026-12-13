@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8"><title>System Architecture</title><style>html,body{margin:0;background:#fff}</style></head><body><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E3A5F"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B23B3B"/></marker></defs>
+<rect width="1600" height="760" fill="#fff"/>
+<text x="800" y="52" font-size="32" font-weight="bold" text-anchor="middle" fill="#1E3A5F">CyberCortex AI – System Architecture</text>
+<rect x="40" y="190" width="220" height="230" rx="14" fill="#EAF2FB" stroke="#1E3A5F" stroke-width="2.5"/>
+<text x="150.0" y="228" font-size="19" text-anchor="middle" fill="#1E3A5F" font-weight="bold" font-style="normal">1. Data Sources</text>
+<text x="150.0" y="266" font-size="16" text-anchor="middle" fill="#1b2b3d" font-weight="normal" font-style="normal">Network &amp; Firewall</text>
+<text x="150.0" y="293" font-size="16" text-anchor="middle" fill="#1b2b3d" font-weight="normal" font-style="normal">Endpoint &amp; Identity</text>
+<text x="150.0" y="320" font-size="16" text-anchor="middle" fill="#1b2b3d" font-weight="normal" font-style="normal">App, DB &amp; Cloud logs</text>
+<line x1="264" y1="305.0" x2="294" y2="305.0" stroke="#1E3A5F" stroke-width="3" marker-end="url(#a)"/>
+<rect x="300" y="190" width="220" height="230" rx="14" fill="#EEF7EA" stroke="#1E3A5F" stroke-width="2.5"/>
+<text x="410.0" y="228" font-size="19" text-anchor="middle" fill="#1E3A5F" font-weight="bold" font-style="normal">2. Ingestion &amp;</text>
+<text x="410.0" y="252" font-size="19" text-anchor="middle" fill="#1E3A5F" font-weight="bold" font-style="normal">Processing</text>
+<text x="410.0" y="290" font-size="16" text-anchor="middle" fill="#1b2b3d" font-weight="normal" font-style="normal">Collect &amp; parse</text>
+<text x="410.0" y="317" font-size="16" text-anchor="middle" fill="#1b2b3d" font-weight="normal" font-style="normal">Normalize &amp; validate</text>
+<text x="410.0" y="344" font-size="16" text-anchor="middle" fill="#1b2b3d" font-weight="normal" font-style="normal">Enrich (GeoIP, MITRE)</text>
+<line x1="524" y1="305.0" x2="554" y2="305.0" stroke="#1E3A5F" stroke-width="3" marker-end="url(#a)"/>
+<rect x="560" y="190" width="220" height="230" rx="14" fill="#FFF7E6" stroke="#1E3A5F" stroke-width="2.5"/>
+<text x="670.0" y="228" font-size="19" text-anchor="middle" fill="#1E3A5F" font-weight="bold" font-style="normal">3. Correlation &amp;</text>
+<text x="670.0" y="252" font-size="19" text-anchor="middle" fill="#1E3A5F" font-weight="bold" font-style="normal">Detection</text>
+<text x="670.0" y="290" font-size="16" text-anchor="middle" fill="#1b2b3d" font-weight="normal" font-style="normal">Rule-based correlation</text>
+<text x="670.0" y="317" font-size="16" text-anchor="middle" fill="#1b2b3d" font-weight="normal" font-style="normal">ML-based detection</text>
+<text x="670.0" y="344" font-size="16" text-anchor="middle" fill="#1b2b3d" font-weight="normal" font-style="normal">Incident construction</text>
+<line x1="784" y1="305.0" x2="814" y2="305.0" stroke="#1E3A5F" stroke-width="3" marker-end="url(#a)"/>
+<rect x="820" y="190" width="220" height="230" rx="14" fill="#FDECEC" stroke="#1E3A5F" stroke-width="2.5"/>
+<text x="930.0" y="228" font-size="19" text-anchor="middle" fill="#1E3A5F" font-weight="bold" font-style="normal">4. Multi-Agent AI</text>
+<text x="930.0" y="266" font-size="16" text-anchor="middle" fill="#1b2b3d" font-weight="normal" font-style="normal">Planner Agent</text>
+<text x="930.0" y="293" font-size="16" text-anchor="middle" fill="#1b2b3d" font-weight="normal" font-style="normal">Identity · Network ·</text>
+<text x="930.0" y="320" font-size="16" text-anchor="middle" fill="#1b2b3d" font-weight="normal" font-style="normal">Endpoint · Threat Intel</text>
+<text x="930.0" y="347" font-size="16" text-anchor="middle" fill="#1b2b3d" font-weight="normal" font-style="normal">Triage · Investigation</text>
+<line x1="1044" y1="305.0" x2="1074" y2="305.0" stroke="#1E3A5F" stroke-width="3" marker-end="url(#a)"/>
+<rect x="1080" y="190" width="220" height="230" rx="14" fill="#E8F6F6" stroke="#1E3A5F" stroke-width="2.5"/>
+<text x="1190.0" y="228" font-size="19" text-anchor="middle" fill="#1E3A5F" font-weight="bold" font-style="normal">5. Output &amp; XAI</text>
+<text x="1190.0" y="266" font-size="16" text-anchor="middle" fill="#1b2b3d" font-weight="normal" font-style="normal">Incident dashboard</text>
+<text x="1190.0" y="293" font-size="16" text-anchor="middle" fill="#1b2b3d" font-weight="normal" font-style="normal">Attack-path view</text>
+<text x="1190.0" y="320" font-size="16" text-anchor="middle" fill="#1b2b3d" font-weight="normal" font-style="normal">Explanations &amp; actions</text>
+<line x1="1304" y1="305.0" x2="1334" y2="305.0" stroke="#1E3A5F" stroke-width="3" marker-end="url(#a)"/>
+<rect x="1340" y="190" width="220" height="230" rx="14" fill="#F1F8F1" stroke="#1E3A5F" stroke-width="2.5"/>
+<text x="1450.0" y="228" font-size="19" text-anchor="middle" fill="#1E3A5F" font-weight="bold" font-style="normal">6. Users</text>
+<text x="1450.0" y="266" font-size="16" text-anchor="middle" fill="#1b2b3d" font-weight="normal" font-style="normal">SOC Analysts</text>
+<text x="1450.0" y="293" font-size="16" text-anchor="middle" fill="#1b2b3d" font-weight="normal" font-style="normal">Incident Responders</text>
+<text x="1450.0" y="320" font-size="16" text-anchor="middle" fill="#1b2b3d" font-weight="normal" font-style="normal">Administrators</text>
+<rect x="300" y="500" width="740" height="140" rx="14" fill="#F2F0FA" stroke="#1E3A5F" stroke-width="2.5"/>
+<text x="320" y="532" font-size="19" text-anchor="start" fill="#1E3A5F" font-weight="bold" font-style="normal">Storage Layer</text>
+<path d="M330.0 555 v70 a100.0 12 0 0 0 200 0 v-70" fill="#FCE9D6" stroke="#B5743A" stroke-width="2"/><ellipse cx="430" cy="555" rx="100.0" ry="12" fill="#FDF3E8" stroke="#B5743A" stroke-width="2"/>
+<text x="430" y="593" font-size="16" text-anchor="middle" fill="#1b2b3d" font-weight="bold" font-style="normal">Raw Log Store</text>
+<text x="430" y="615" font-size="14" text-anchor="middle" fill="#5a6b7d" font-weight="normal" font-style="normal">(data lake)</text>
+<path d="M570.0 555 v70 a100.0 12 0 0 0 200 0 v-70" fill="#FCE9D6" stroke="#B5743A" stroke-width="2"/><ellipse cx="670" cy="555" rx="100.0" ry="12" fill="#FDF3E8" stroke="#B5743A" stroke-width="2"/>
+<text x="670" y="593" font-size="16" text-anchor="middle" fill="#1b2b3d" font-weight="bold" font-style="normal">Event Database</text>
+<text x="670" y="615" font-size="14" text-anchor="middle" fill="#5a6b7d" font-weight="normal" font-style="normal">(normalized events)</text>
+<path d="M810.0 555 v70 a100.0 12 0 0 0 200 0 v-70" fill="#FCE9D6" stroke="#B5743A" stroke-width="2"/><ellipse cx="910" cy="555" rx="100.0" ry="12" fill="#FDF3E8" stroke="#B5743A" stroke-width="2"/>
+<text x="910" y="593" font-size="16" text-anchor="middle" fill="#1b2b3d" font-weight="bold" font-style="normal">Knowledge Graph</text>
+<text x="910" y="615" font-size="14" text-anchor="middle" fill="#5a6b7d" font-weight="normal" font-style="normal">(entities &amp; relations)</text>
+<line x1="410" y1="424" x2="410" y2="494" stroke="#1E3A5F" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="420" y="465.0" font-size="14" text-anchor="start" fill="#5a6b7d" font-weight="normal" font-style="italic">store</text>
+<line x1="670" y1="496" x2="670" y2="426" stroke="#1E3A5F" stroke-width="2.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="680" y="465.0" font-size="14" text-anchor="start" fill="#5a6b7d" font-weight="normal" font-style="italic">query</text>
+<line x1="930" y1="496" x2="930" y2="426" stroke="#1E3A5F" stroke-width="2.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="940" y="465.0" font-size="14" text-anchor="start" fill="#5a6b7d" font-weight="normal" font-style="italic">graph</text>
+<rect x="820" y="88" width="220" height="62" rx="12" fill="#FBEFF5" stroke="#5B7A99" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="930.0" y="114" font-size="16" text-anchor="middle" fill="#1E3A5F" font-weight="bold" font-style="normal">Threat Intel Feeds</text>
+<text x="930.0" y="137" font-size="15" text-anchor="middle" fill="#1b2b3d" font-weight="normal" font-style="normal">MITRE ATT&amp;CK · CVE</text>
+<line x1="930.0" y1="152" x2="930.0" y2="184" stroke="#1E3A5F" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M1450.0 424 V700 H670.0 V646" fill="none" stroke="#B23B3B" stroke-width="2.5" stroke-dasharray="9 6" marker-end="url(#r)"/>
+<text x="1100.0" y="725" font-size="16" text-anchor="middle" fill="#B23B3B" font-weight="normal" font-style="italic">Feedback &amp; continuous learning (retrain models · update knowledge graph)</text>
+</svg></body></html>

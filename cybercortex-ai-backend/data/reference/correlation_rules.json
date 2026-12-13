@@ -1,0 +1,35 @@
+{
+  "version": "cc-correlation-1.0",
+  "tuned_on": "development seeds 101, 102, 103 only",
+  "link_keys": {
+    "user": {"window_hours": 3},
+    "host": {"window_hours": 3},
+    "ip": {"window_hours": 2}
+  },
+  "exclusions": {
+    "hub_event_fraction": 0.04,
+    "hub_note": "An entity that appears in more than this fraction of all events (e.g. a domain controller or the edge firewall) cannot link alerts on its own.",
+    "shared_account_patterns": ["^svc-", "^admin\\.helpdesk$", "^administrator$"],
+    "shared_account_note": "Shared and service accounts link alerts only when another key (host or IP) is shared as well.",
+    "common_external_ip_min_internal_peers": 4,
+    "common_external_ip_note": "External IPs contacted by at least this many distinct internal sources (SaaS, CDNs, backup provider) cannot link alerts."
+  },
+  "sequence_rules": [
+    {"id": "SEQ-BRUTE-THEN-ACCESS", "first": ["AUTH-FAIL-BURST", "AUTH-SPRAY"], "then": ["AUTH-SUCCESS-AFTER-FAIL", "AUTH-REMOTE-NO-MFA", "APP-BULK-EXPORT"], "shared": ["ip", "user"], "max_gap_hours": 6,
+     "description": "Repeated failures followed by successful access or data access involving the same source or account"},
+    {"id": "SEQ-COLLECT-THEN-EGRESS", "first": ["DB-BULK-READ", "APP-BULK-EXPORT", "EP-LARGE-ARCHIVE"], "then": ["EP-LARGE-ARCHIVE", "NET-LARGE-OUTBOUND"], "shared": ["host", "ip"], "max_gap_hours": 12,
+     "description": "Bulk data access or staging followed by archive creation or a large outbound transfer from the same host"},
+    {"id": "SEQ-CRED-THEN-LATERAL", "first": ["EP-LSASS-ACCESS", "APP-LDAP-ENUM", "AUTH-SUCCESS-AFTER-FAIL"], "then": ["NET-SMB-FANOUT", "AUTH-NEW-HOSTS", "EP-REMOTE-SERVICE"], "shared": ["host", "user"], "max_gap_hours": 12,
+     "description": "Credential access or discovery followed by lateral movement from the same host or account"},
+    {"id": "SEQ-EXEC-THEN-IMPACT", "first": ["EP-ENCODED-PS", "EP-REMOTE-SERVICE", "AUTH-SVC-INTERACTIVE"], "then": ["EP-SHADOW-DELETE", "EP-MASS-RENAME"], "shared": ["host"], "max_gap_hours": 12,
+     "description": "Suspicious execution followed by recovery inhibition or mass file modification on the same host"}
+  ],
+  "graph_reasoning": {
+    "horizon_hours": 36,
+    "pivot_window_hours": 8,
+    "account_continuity_hours": 12,
+    "hub_degree": 15,
+    "require_tactic_progression": true,
+    "note": "Used only by the full CyberCortex pipeline, over non-suppressed incidents. Two incidents merge when (a) a host reached through host access in the earlier one (successful logon, SMB/RDP/WinRM session, remote service creation; not application use or database queries) acts as a source in the later one within pivot_window_hours, or (b) the same non-shared account is active in both within account_continuity_hours; and the later incident's opening alert is not at an earlier ATT&CK tactic than the earlier incident's opening alert. Hubs, shared accounts and common external addresses never qualify. Sharing a destination alone (e.g. two attacks on the same VPN gateway) does not merge."
+  }
+}

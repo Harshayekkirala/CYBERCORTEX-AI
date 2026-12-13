@@ -1,0 +1,38 @@
+{
+  "version": "cc-hypothesis-1.0",
+  "policy": "Hypothetical next steps are produced only when the dataset inventory provides an explicit topology or access list that satisfies the rule's precondition. They are shown separately from observed stages and are never counted as observed evidence.",
+  "rules": [
+    {
+      "id": "H-LATERAL-ADMIN-SHARES",
+      "after_tactics": ["Credential Access", "Lateral Movement"],
+      "precondition": "helpdesk_admin_access",
+      "next": {"tactic": "Lateral Movement", "technique": "T1021.002"},
+      "rationale": "The shared helpdesk account has local administrator rights on {targets} (inventory: helpdesk_admin_hosts) and was used or exposed in this incident; those hosts are reachable over admin shares but have no activity in the incident yet.",
+      "watch_for": ["ADMIN$/C$ connections from incident hosts", "Remote service creation on {targets}"]
+    },
+    {
+      "id": "H-COLLECT-REACHABLE-DB",
+      "after_tactics": ["Lateral Movement", "Execution", "Credential Access", "Initial Access"],
+      "precondition": "topology_reaches_database",
+      "next": {"tactic": "Collection", "technique": "T1213"},
+      "rationale": "Topology rules allow {sources} to reach database(s) {targets}, which have not been accessed in this incident.",
+      "watch_for": ["Off-schedule SELECT volume on {targets}", "New client hosts querying {targets}"]
+    },
+    {
+      "id": "H-EXFIL-AFTER-COLLECTION",
+      "after_tactics": ["Collection"],
+      "precondition": "collection_without_egress",
+      "next": {"tactic": "Exfiltration", "technique": "T1048"},
+      "rationale": "Data was collected or staged on {sources} and the inventory lists an egress path ({targets}), but no large outbound transfer has been observed yet.",
+      "watch_for": ["Large or first-seen external transfers from {sources}"]
+    },
+    {
+      "id": "H-BACKUP-TARGETING",
+      "after_tactics": ["Impact", "Exfiltration", "Lateral Movement"],
+      "precondition": "topology_reaches_backup",
+      "next": {"tactic": "Impact", "technique": "T1490"},
+      "rationale": "Topology rules connect {sources} with backup infrastructure ({targets}); backups are a common follow-on target once recovery inhibition or wide access is observed.",
+      "watch_for": ["Logons or SMB sessions to {targets}", "Backup job deletions or catalogue changes"]
+    }
+  ]
+}

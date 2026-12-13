@@ -1,0 +1,379 @@
+{
+  "run_id": "EVAL-MSCAD-20261030-065503-785D",
+  "kind": "mscad",
+  "dataset": {
+    "name": "MSCAD \u2014 Multi-Step Cyber-Attack Dataset",
+    "source_url": "https://www.kaggle.com/dsv/3830715",
+    "kaggle_ref": "drjamailalsawwa/mscad",
+    "version_used": "4 (MSCAD.csv only; the PCAP captures were not downloaded)",
+    "license": "unknown (Kaggle lists the licence as 'unknown'; confirm terms with the dataset authors before redistribution)",
+    "citation": "Kaggle dataset 'Multi-Step Cyber-Attack Dataset (MSCAD)', owner drjamailalsawwa, version 4. Use the authors' preferred citation from the dataset page."
+  },
+  "file_sha256": "cb42b88d85f0a1b136198829ab15eb39ee319338fcee4f668caa774113bcd6cc",
+  "rows": 128799,
+  "features": 66,
+  "label_counts": {
+    "Brute_Force": 88502,
+    "Normal": 28502,
+    "Port_Scan": 11081,
+    "HTTP_DDoS": 641,
+    "ICMP_Flood": 45,
+    "Web_Crwling": 28
+  },
+  "data_quality": {
+    "missing_or_non_finite_values": 0,
+    "exact_duplicate_feature_rows": 36768,
+    "duplicate_groups_with_conflicting_labels": 4
+  },
+  "protocol": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=0); groups = identical feature rows (prevents duplicate leakage); median imputation inside each fold.",
+  "models": {
+    "majority_baseline": {
+      "accuracy": 0.6871,
+      "macro_precision": 0.1145,
+      "macro_recall": 0.1667,
+      "macro_f1": 0.1358,
+      "per_class": {
+        "Brute_Force": {
+          "precision": 0.6871,
+          "recall": 1.0,
+          "f1": 0.8146,
+          "support": 88502
+        },
+        "HTTP_DDoS": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 641
+        },
+        "ICMP_Flood": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 45
+        },
+        "Normal": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 28502
+        },
+        "Port_Scan": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 11081
+        },
+        "Web_Crwling": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 28
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Brute_Force",
+          "HTTP_DDoS",
+          "ICMP_Flood",
+          "Normal",
+          "Port_Scan",
+          "Web_Crwling"
+        ],
+        "matrix": [
+          [
+            88502,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            641,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            45,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            28502,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            11081,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            28,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "decision_tree": {
+      "accuracy": 0.9976,
+      "macro_precision": 0.7965,
+      "macro_recall": 0.8047,
+      "macro_f1": 0.8002,
+      "per_class": {
+        "Brute_Force": {
+          "precision": 0.9997,
+          "recall": 0.9995,
+          "f1": 0.9996,
+          "support": 88502
+        },
+        "HTTP_DDoS": {
+          "precision": 0.9522,
+          "recall": 0.9641,
+          "f1": 0.9581,
+          "support": 641
+        },
+        "ICMP_Flood": {
+          "precision": 0.6735,
+          "recall": 0.7333,
+          "f1": 0.7021,
+          "support": 45
+        },
+        "Normal": {
+          "precision": 0.9963,
+          "recall": 0.9958,
+          "f1": 0.9961,
+          "support": 28502
+        },
+        "Port_Scan": {
+          "precision": 0.9904,
+          "recall": 0.9923,
+          "f1": 0.9913,
+          "support": 11081
+        },
+        "Web_Crwling": {
+          "precision": 0.1667,
+          "recall": 0.1429,
+          "f1": 0.1538,
+          "support": 28
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Brute_Force",
+          "HTTP_DDoS",
+          "ICMP_Flood",
+          "Normal",
+          "Port_Scan",
+          "Web_Crwling"
+        ],
+        "matrix": [
+          [
+            88458,
+            4,
+            0,
+            12,
+            28,
+            0
+          ],
+          [
+            5,
+            618,
+            1,
+            5,
+            11,
+            1
+          ],
+          [
+            0,
+            1,
+            33,
+            8,
+            2,
+            1
+          ],
+          [
+            14,
+            11,
+            13,
+            28382,
+            65,
+            17
+          ],
+          [
+            10,
+            14,
+            2,
+            58,
+            10996,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            22,
+            1,
+            4
+          ]
+        ]
+      }
+    },
+    "random_forest": {
+      "accuracy": 0.9979,
+      "macro_precision": 0.8437,
+      "macro_recall": 0.8,
+      "macro_f1": 0.8164,
+      "per_class": {
+        "Brute_Force": {
+          "precision": 0.9992,
+          "recall": 0.9996,
+          "f1": 0.9994,
+          "support": 88502
+        },
+        "HTTP_DDoS": {
+          "precision": 0.9486,
+          "recall": 0.9501,
+          "f1": 0.9493,
+          "support": 641
+        },
+        "ICMP_Flood": {
+          "precision": 0.8718,
+          "recall": 0.7556,
+          "f1": 0.8095,
+          "support": 45
+        },
+        "Normal": {
+          "precision": 0.9965,
+          "recall": 0.9985,
+          "f1": 0.9975,
+          "support": 28502
+        },
+        "Port_Scan": {
+          "precision": 0.9959,
+          "recall": 0.9889,
+          "f1": 0.9924,
+          "support": 11081
+        },
+        "Web_Crwling": {
+          "precision": 0.25,
+          "recall": 0.1071,
+          "f1": 0.15,
+          "support": 28
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Brute_Force",
+          "HTTP_DDoS",
+          "ICMP_Flood",
+          "Normal",
+          "Port_Scan",
+          "Web_Crwling"
+        ],
+        "matrix": [
+          [
+            88470,
+            8,
+            0,
+            13,
+            11,
+            0
+          ],
+          [
+            8,
+            609,
+            0,
+            9,
+            15,
+            0
+          ],
+          [
+            0,
+            1,
+            34,
+            8,
+            1,
+            1
+          ],
+          [
+            12,
+            2,
+            3,
+            28459,
+            18,
+            8
+          ],
+          [
+            54,
+            20,
+            2,
+            47,
+            10958,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            23,
+            0,
+            3
+          ]
+        ]
+      }
+    }
+  },
+  "config": {
+    "generator": "cc-synth-1.0",
+    "detection_rules": "cc-rules-1.0",
+    "correlation_rules": "cc-correlation-1.0",
+    "attack_mapping": "cc-attack-map-1.0",
+    "hypothesis_model": "cc-hypothesis-1.0",
+    "intel_feed": "demo-1.0",
+    "thresholds_tuned_on": "development seeds 101, 102, 103 only (held-out seeds 201-205 are never used for tuning)"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "cpu": "Apple M5",
+    "cpu_count": 10,
+    "memory_bytes": 17179869184,
+    "packages": {
+      "fastapi": "0.162.0",
+      "pydantic": "2.14.1",
+      "sqlalchemy": "2.1.6",
+      "pandas": "3.1.0",
+      "numpy": "2.5.4",
+      "scikit-learn": "1.9.1"
+    },
+    "timestamp_utc": "2026-10-30T06:55:47.305254+00:00"
+  },
+  "duration_s": 44.0,
+  "headline": {
+    "majority_baseline": 0.1358,
+    "decision_tree": 0.8002,
+    "random_forest": 0.8164
+  },
+  "notes": [
+    "Classification only: MSCAD.csv has no timestamps, addresses or ports, so correlation, graph and attack-path features cannot be evaluated on it.",
+    "No chronological split is possible (no time column); flow-level classification scores are typically optimistic.",
+    "These numbers are not comparable with the synthetic incident-level metrics or with CIC-IDS2017."
+  ]
+}
